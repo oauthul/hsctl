@@ -76,6 +76,28 @@ fn logger_setup() {
     }
 }
 
+fn check_arguments(arguments: clap::ArgMatches) -> Option<HashMap<Commands, u8>> {
+    let mut hash = HashMap::new();
+
+    if let Some(shutdown) = arguments.get_one::<u8>("auto-shutdown") {
+        hash.insert(Commands::SetAutoShutdownTime, *shutdown);
+    }
+
+    if let Some(volume) = arguments.get_one::<u8>("sidetone-volume") {
+        hash.insert(Commands::SetSidetoneVolume, *volume);
+    }
+
+    if let Some(status) = arguments.get_one::<bool>("noisegate-status") {
+        hash.insert(Commands::SetSidetoneStatus, *status as u8);
+    }
+
+    if hash.len() > 0 {
+        Some(hash)
+    } else {
+        None
+    }
+}
+
 #[instrument(level = "debug", skip_all)]
 fn main() {
     let mut commands = clap::Command::new("hsctl")
@@ -98,11 +120,13 @@ fn main() {
         .required(false)
     ]);
 
-    logger_setup();
-
     let arguments = commands.get_matches();
-    debug!("{:?}", arguments);
-
+    
+    logger_setup();
+    
+    let hash = check_arguments(arguments);
+    debug!("{:?}", hash);
+    
     let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
     let (gui_tx, hardware_rx) = unbounded::<ThreadMessage>();
 

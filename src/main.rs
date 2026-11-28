@@ -33,10 +33,11 @@ enum ThreadMessage {
 
 
 #[instrument(level = "debug", skip_all)]
-fn init_device() -> Result<HeadsetInfo, HeadsetError> {
+fn init_device(arguments: &Option<HashMap<Commands, u8>>) -> Result<HeadsetInfo, HeadsetError> {
     let mut device = HeadsetInfo::new()?;
 
     device.about_device()?;
+    device.execute_arguments(&arguments)?;
     device.query_device()?;
     debug!("successfully queried device");
 
@@ -77,7 +78,7 @@ fn logger_setup() {
 }
 
 fn check_arguments() -> Option<HashMap<Commands, u8>> {
-    let mut commands = clap::Command::new("hsctl")
+    let commands = clap::Command::new("hsctl")
     .about("A lightweight, cross-platform and performant headset monitoring and management application built in Rust.")
     .version("1.0.0")
     .args([
@@ -103,7 +104,7 @@ fn check_arguments() -> Option<HashMap<Commands, u8>> {
     ]);
     let arguments = commands.get_matches();
 
-    let mut hash = HashMap::new();
+    let mut hash: HashMap<Commands, u8> = HashMap::new();
 
     if let Some(shutdown) = arguments.get_one::<u8>("auto-shutdown") {
         hash.insert(Commands::SetAutoShutdownTime, *shutdown);
@@ -130,7 +131,6 @@ fn main() {
     logger_setup();
     
     let hash = check_arguments();
-    debug!("parsed command line arguments: {:?}", hash);
     
     let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
     let (gui_tx, hardware_rx) = unbounded::<ThreadMessage>();
@@ -142,7 +142,7 @@ fn main() {
         'attempt_init: loop {
             trace!("trying to initialize headset...");
 
-            let mut device = match init_device() {
+            let mut device = match init_device(&hash) {
                 Ok(device) => {
                     retry_count = 0;
                     device

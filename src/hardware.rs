@@ -3,6 +3,7 @@ use eframe::egui::Context;
 use tracing::{info, debug, warn, trace, instrument};
 use std::thread::spawn;
 use std::time::Duration;
+use std::collections::HashMap;
 use hidapi::{HidApi, HidDevice};
 use clap::{Subcommand};
 use crossbeam_channel::{Sender, Receiver};
@@ -72,7 +73,7 @@ macro_rules! try_update_field {
 
 
 #[repr(u8)]
-#[derive(Debug, Subcommand, PartialEq, Eq, Hash)]
+#[derive(Debug, Subcommand, PartialEq, Eq, Hash, Clone, Copy)]
 pub enum Commands {
     // To set the Noise Gate status use the SetSidetoneStatus command,
     // though it may not do anything as per localized testing and may only modify the Sidetone.
@@ -298,6 +299,22 @@ impl HeadsetInfo {
             microphone_status: None,
             shutdown_time: None
         })
+    }
+
+    #[instrument(level = "debug", skip_all)]
+    pub fn execute_arguments(&mut self, args: &Option<HashMap<Commands, u8>>) -> Result<(), HeadsetError> {
+        debug!("arguments to execute: {:?}", args);
+
+        if let Some(args) = args {
+            if !args.is_empty() {
+                for (command, value) in args {
+                    trace!("trying to execute {:?} with param {value}", command);
+                    self.query(*command, Some(*value));
+                }
+            }
+        }
+
+        Ok(())
     }
 
     #[instrument(level = "debug", skip_all)]

@@ -37,8 +37,7 @@ fn init_device(arguments: &Option<HashMap<Commands, u8>>) -> Result<HeadsetInfo,
     let mut device = HeadsetInfo::new()?;
 
     device.about_device()?;
-    device.execute_arguments(&arguments)?;
-    device.query_device()?;
+    device.query_device(&arguments)?;
     debug!("successfully queried device");
 
     info!("successfully initialized device!");

@@ -302,17 +302,26 @@ impl HeadsetInfo {
     }
 
     #[instrument(level = "debug", skip_all)]
-    pub fn execute_arguments(&mut self, args: &Option<HashMap<Commands, u8>>) -> Result<(), HeadsetError> {
+    pub fn query_device(&mut self, args: &Option<HashMap<Commands, u8>>) -> Result<(), HeadsetError> {        
         debug!("arguments to execute: {:?}", args);
 
         if let Some(args) = args {
             if !args.is_empty() {
                 for (command, value) in args {
                     trace!("trying to execute {:?} with param {value}", command);
-                    self.query(*command, Some(*value));
+                    self.query(*command, Some(*value))?;
                 }
             }
         }
+
+        execute!(self, battery_level, Commands::GetBatteryLevel);
+        execute!(self, headset_status, Commands::GetHeadsetStatus);
+        execute!(self, charging_status, Commands::GetChargingStatus);
+        execute!(self, microphone_status, Commands::GetMicrophoneStatus);
+        execute!(self, shutdown_time, Commands::GetAutoShutdownTime);
+        execute!(self, sidetone_status, Commands::GetSidetoneStatus);
+        execute!(self, sidetone_volume, Commands::GetSidetoneVolume);
+        execute!(self, noisegate_status, Commands::GetNoiseGateStatus);
 
         Ok(())
     }
@@ -421,20 +430,6 @@ impl HeadsetInfo {
             }
         }
 
-    }
-
-    #[instrument(level = "trace", skip_all)]
-    pub fn query_device(&mut self) -> Result<(), HeadsetError> {
-        execute!(self, battery_level, Commands::GetBatteryLevel);
-        execute!(self, headset_status, Commands::GetHeadsetStatus);
-        execute!(self, charging_status, Commands::GetChargingStatus);
-        execute!(self, microphone_status, Commands::GetMicrophoneStatus);
-        execute!(self, shutdown_time, Commands::GetAutoShutdownTime);
-        execute!(self, sidetone_status, Commands::GetSidetoneStatus);
-        execute!(self, sidetone_volume, Commands::GetSidetoneVolume);
-        execute!(self, noisegate_status, Commands::GetNoiseGateStatus);
-        
-        Ok(())
     }
 
     #[instrument(level = "debug", skip_all)]

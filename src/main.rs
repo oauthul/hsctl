@@ -82,13 +82,13 @@ fn main() {
     .about("A lightweight, cross-platform and performant headset monitoring and management application built in Rust.")
     .version("1.0.0")
     .args([
-        Arg::new("time in minutes, e.g. 5")
+        Arg::new("auto-shutdown")
         .long("auto-shutdown")
         .required(false),
-        Arg::new("noisegate status, e.g. true or false")
+        Arg::new("noisegate status")
         .long("noisegate-status")
         .required(false),
-        Arg::new("sidetone volume, e.g. 45")
+        Arg::new("sidetone volume")
         .long("sidetone-volume")
         .required(false)
     ]);

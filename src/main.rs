@@ -91,6 +91,10 @@ fn check_arguments(arguments: clap::ArgMatches) -> Option<HashMap<Commands, u8>>
         hash.insert(Commands::SetSidetoneStatus, *status as u8);
     }
 
+    if let Some(status) = arguments.get_one::<bool>("sidetone-status") {
+        hash.insert(Commands::SetSidetoneStatus, *status as u8);
+    }
+
     if hash.len() > 0 {
         Some(hash)
     } else {
@@ -117,7 +121,12 @@ fn main() {
         Arg::new("sidetone-volume")
         .long("sidetone-volume")
         .value_parser(value_parser!(u8))
-        .required(false)
+        .required(false),
+
+        Arg::new("sidetone-status")
+        .long("sidetone-status")
+        .value_parser(value_parser!(bool))
+        .required(false),
     ]);
 
     let arguments = commands.get_matches();

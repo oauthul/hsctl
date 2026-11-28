@@ -76,34 +76,7 @@ fn logger_setup() {
     }
 }
 
-fn check_arguments(arguments: clap::ArgMatches) -> Option<HashMap<Commands, u8>> {
-    let mut hash = HashMap::new();
-
-    if let Some(shutdown) = arguments.get_one::<u8>("auto-shutdown") {
-        hash.insert(Commands::SetAutoShutdownTime, *shutdown);
-    }
-
-    if let Some(volume) = arguments.get_one::<u8>("sidetone-volume") {
-        hash.insert(Commands::SetSidetoneVolume, *volume);
-    }
-
-    if let Some(status) = arguments.get_one::<bool>("noisegate-status") {
-        hash.insert(Commands::SetSidetoneStatus, *status as u8);
-    }
-
-    if let Some(status) = arguments.get_one::<bool>("sidetone-status") {
-        hash.insert(Commands::SetSidetoneStatus, *status as u8);
-    }
-
-    if hash.len() > 0 {
-        Some(hash)
-    } else {
-        None
-    }
-}
-
-#[instrument(level = "debug", skip_all)]
-fn main() {
+fn check_arguments() -> Option<HashMap<Commands, u8>> {
     let mut commands = clap::Command::new("hsctl")
     .about("A lightweight, cross-platform and performant headset monitoring and management application built in Rust.")
     .version("1.0.0")
@@ -128,13 +101,36 @@ fn main() {
         .value_parser(value_parser!(bool))
         .required(false),
     ]);
-
     let arguments = commands.get_matches();
-    
+
+    let mut hash = HashMap::new();
+
+    if let Some(shutdown) = arguments.get_one::<u8>("auto-shutdown") {
+        hash.insert(Commands::SetAutoShutdownTime, *shutdown);
+    }
+    if let Some(volume) = arguments.get_one::<u8>("sidetone-volume") {
+        hash.insert(Commands::SetSidetoneVolume, *volume);
+    }
+    if let Some(status) = arguments.get_one::<bool>("noisegate-status") {
+        hash.insert(Commands::SetSidetoneStatus, *status as u8);
+    }
+    if let Some(status) = arguments.get_one::<bool>("sidetone-status") {
+        hash.insert(Commands::SetSidetoneStatus, *status as u8);
+    }
+
+    if hash.len() > 0 {
+        Some(hash)
+    } else {
+        None
+    }
+}
+
+#[instrument(level = "debug", skip_all)]
+fn main() { 
     logger_setup();
     
-    let hash = check_arguments(arguments);
-    debug!("{:?}", hash);
+    let hash = check_arguments();
+    debug!("parsed command line arguments: {:?}", hash);
     
     let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
     let (gui_tx, hardware_rx) = unbounded::<ThreadMessage>();

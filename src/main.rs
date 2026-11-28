@@ -68,8 +68,8 @@ fn logger_setup() {
     match logging {
         Ok(_) => if let Some(level) = level_hint {
             println!("logging enabled");
-            println!("disabled scopes: smithay_clipboard, calloop_wayland_source, calloop, winit");
-            println!("current verbosity level: {}", level);
+            debug!("disabled scopes: smithay_clipboard, calloop_wayland_source, calloop, winit");
+            debug!("current verbosity level: {}", level);
             if cfg!(unix) { warn!("unix system detected, device information may be inaccurate") }
         },
         Err(error) => eprintln!("failed to initialize logging: {}", error)
@@ -78,8 +78,6 @@ fn logger_setup() {
 
 #[instrument(level = "debug", skip_all)]
 fn main() {
-    logger_setup();
-
     let mut commands = clap::Command::new("hsctl")
     .about("A lightweight, cross-platform and performant headset monitoring and management application built in Rust.")
     .version("1.0.0")
@@ -94,8 +92,10 @@ fn main() {
         .long("sidetone-volume")
         .required(false)
     ]);
-    let arguments = commands.get_matches();
 
+    logger_setup();
+
+    let arguments = commands.get_matches();
     debug!("{:?}", arguments);
 
     let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();

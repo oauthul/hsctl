@@ -86,14 +86,17 @@ fn main() {
         .long("auto-shutdown")
         .value_parser(value_parser!(u8))
         .required(false),
+
         Arg::new("noisegate-status")
         .long("noisegate-status")
+        .value_parser(value_parser!(bool))
         .required(false),
+
         Arg::new("sidetone-volume")
         .long("sidetone-volume")
+        .value_parser(value_parser!(u8))
         .required(false)
     ]);
-
 
     logger_setup();
 

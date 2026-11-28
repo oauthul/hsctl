@@ -330,7 +330,6 @@ impl HeadsetInfo {
     pub fn query(&mut self, command: Commands, param: Option<u8>) -> Result<Response, HeadsetError> {
         let mut buf = [0u8; 20];
         let mut timeout: u8 = 0;
-        self.flush_queue(buf)?;
         self.execute_command(command, param)?;
         sleep_ms(100);
 

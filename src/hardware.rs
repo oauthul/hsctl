@@ -395,12 +395,6 @@ impl HeadsetInfo {
         Ok(())
     }
 
-    // // #[instrument(level = "debug", skip_all)]
-    // pub fn execute_requested_commands(&self) -> Result<(), HeadsetError> {
-    //     // placeholder
-    // }
-
-
     #[instrument(level = "debug", skip_all)]
     pub fn execute_command(&self, command: Commands, value: Option<u8>) -> Result<(), HeadsetError> {
         trace!(command = ?command, value = value, "called execute method");
@@ -621,97 +615,4 @@ impl HeadsetInfo {
             }
         }
     }
-
-    /* Usable functions for command line arguments.
-    Currently unused; kept commented until command line argument parsing is implemented to the software.
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_battery(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, battery_level, Commands::GetBatteryLevel);
-
-        Ok(())
-    }   
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_charging_status(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, charging_status, Commands::GetChargingStatus);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_headset_status(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, headset_status, Commands::GetHeadsetStatus);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_mic_status(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, microphone_status, Commands::GetMicrophoneStatus);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_shutdown_time(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, shutdown_time, Commands::GetAutoShutdownTime);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_sidetone_status(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, sidetone_status, Commands::GetSidetoneStatus);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_sidetone_volume(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, sidetone_volume, Commands::GetSidetoneVolume);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn get_noisegate_status(&mut self) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, noisegate_status, Commands::GetNoiseGateStatus);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn set_shutdown_time(&mut self, time: Option<u8>) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, shutdown_time, Commands::SetAutoShutdownTime, time);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn set_sidetone_status(&mut self, status: Option<u8>) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, sidetone_status, Commands::SetSidetoneStatus, status);
-
-        Ok(())
-    }
-
-    #[instrument(level = "debug", skip_all)]
-    pub fn set_sidetone_volume(&mut self, volume: Option<u8>) -> Result<(), HeadsetError> {
-        debug!("querying device");
-        execute!(self, sidetone_volume, Commands::SetSidetoneVolume, volume);
-
-        Ok(())
-    }
-
-    */
 }

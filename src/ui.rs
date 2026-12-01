@@ -39,7 +39,7 @@ fn get_info_and_sync(
     sender: Sender<ThreadMessage>,
     receiver: Receiver<ThreadMessage>,
     cached_state: &mut GuiDeviceInfo,
-    state: &mut State) -> Result<(), ()>    
+    state: &mut State) -> Result<(), ()>
 {
     sender.send(ThreadMessage::GuiDeviceStruct(device.clone())).unwrap();
     sender.clone().send(ThreadMessage::Ready).unwrap();
@@ -129,6 +129,20 @@ impl fmt::Display for State {
     }
 }
 
+pub struct EguiOsType(egui::os::OperatingSystem);
+
+impl fmt::Display for EguiOsType {
+    fn fmt(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+        match self.0 {
+            egui::os::OperatingSystem::Nix => write!(formatter, "nix"),
+            egui::os::OperatingSystem::Mac => write!(formatter, "macos"),
+            egui::os::OperatingSystem::Windows => write!(formatter, "windows"),
+            egui::os::OperatingSystem::Unknown => write!(formatter, "unknown system!"),
+            _ => Ok(())
+        }
+    }
+}
+
 pub struct Gui {
     channels: ThreadChannel,
     device: Arc<Mutex<GuiDeviceInfo>>,
@@ -175,7 +189,7 @@ impl Gui {
             trace!("got device information and synchronized ui and worker threads")
         }
 
-        Self {        
+        Self {
             channels: ThreadChannel {
                 sender: Some(gui_tx),
                 receiver: Some(gui_rx)
@@ -212,7 +226,7 @@ impl eframe::App for Gui {
             let context = ui.ctx();
             egui::Window::new("Debug").show(context, |ui| { context.inspection_ui(ui); });
         }
-    
+
         egui::CentralPanel::default().show(ui, |ui| {
             ui.add_space(5.0);
 
@@ -256,6 +270,7 @@ impl eframe::App for Gui {
 
             ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
                 ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
+                ui.label(new_text(&format!("detected system: {}", EguiOsType(ui.ctx().os())), 12.0).weak());
             });
         });
     }

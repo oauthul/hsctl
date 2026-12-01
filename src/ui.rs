@@ -23,6 +23,17 @@ fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), (
     Ok(())
 }
 
+fn convert_battery_to_float(battery_resp: Response) -> f32 {
+    match battery_resp {
+        Response::BatteryLevel(level) => {
+            let mut temp: f32 = (level).into();
+            temp = temp / 100.0;
+            return temp
+        },
+        _ => 0.00
+    }
+}
+
 fn get_info_and_sync(
     device: Arc<Mutex<GuiDeviceInfo>>,
     sender: Sender<ThreadMessage>,
@@ -181,8 +192,19 @@ impl eframe::App for Gui {
             self.cached = snapshot.clone();
         }
 
+        egui::Panel::top("top_panel").show(ui, |ui| {
+            egui::MenuBar::new().ui(ui, |ui| {
+                ui.menu_button("File", |ui| {
+                    if ui.button("Close").clicked() {
+                        ui.send_viewport_cmd(egui::ViewportCommand::Close);
+                    }
+                });
+            });
+        });
+
         egui::CentralPanel::default().show(ui, |ui| {
-            egui::ProgressBar::new(1.0);
+            ui.add_space(5.0);
+
             ui.label(egui::WidgetText::concat(
                 ui,
                 [
@@ -194,8 +216,18 @@ impl eframe::App for Gui {
                 ]
             ));
 
+            ui.add_space(10.0);
+
+            ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
+                    .desired_width(250.0)
+                    .desired_height(22.0)
+                    .show_percentage()
+                    .text("battery level"));
+
+            ui.add_space(10.0);
+
             if self.cached == GuiDeviceInfo::default() {
-                ui.label("device information currently not in sync");
+                ui.label(new_text("device information currently not in sync", 20.0).weak());
             } else {
                 egui::CollapsingHeader::new(new_text("device information", 20.0))
                 .default_open(true)
@@ -209,6 +241,10 @@ impl eframe::App for Gui {
                     ui.label(format_resp(self.cached.microphone_status, 16.0));
                 });
             }
+
+            ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
+                ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
+            });
         });
     }
 

@@ -181,14 +181,16 @@ impl eframe::App for Gui {
             self.cached = snapshot.clone();
         }
 
-        egui::ProgressBar::new(1.0);
-
         egui::CentralPanel::default().show(ui, |ui| {
+            egui::ProgressBar::new(1.0);
             ui.label(egui::WidgetText::concat(
                 ui,
                 [
                     new_rich_text("current device state: ", 15.0),
-                    new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::from_rgb(24, 195, 24))
+                    match self.state.is_synced {
+                        true => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::from_rgb(24, 195, 24)),
+                        false => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::DARK_RED)
+                    },
                 ]
             ));
 

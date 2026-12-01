@@ -464,12 +464,14 @@ impl HeadsetInfo {
             Ok(info) => {
                 info!("{:-^60}", " device information from hidapi ");
                 info!("{:<27} {}", "product name:", info.product_string().unwrap_or("unknown"));
-                info!("{:<27} {:#X}", "usage page:", info.usage_page());
-                info!("{:<27} {:#X}", "usage:", info.usage());
+                info!("{:<27} {:#X} {}", "usage page:", info.usage_page(), if cfg!(unix) { "(inaccurate)" } else { "" });
+                info!("{:<27} {:#X} {}", "usage:", info.usage(), if cfg!(unix) { "(inaccurate)" } else { "" });
                 info!("{:<27} {:#X}", "vendor id:", info.vendor_id());
                 info!("{:<27} {:#X}", "product id:", info.product_id());
                 info!("{:<27} {:?}", "connection:", info.bus_type());
                 info!("{:<27} {}", "connected interface:", info.interface_number());
+                info!("{:<27} {}", "serial number:", info.serial_number().unwrap_or("unknown"));
+                info!("{:<27} {}", "path:", info.path().to_str().unwrap_or("unknown"));
                 info!("{:-^60}", " end of info ");
                 Ok(())
             }

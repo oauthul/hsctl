@@ -232,6 +232,7 @@ impl eframe::App for Gui {
                 egui::CollapsingHeader::new(new_text("device information", 20.0))
                 .default_open(true)
                 .show(ui, |ui| {
+                    ui.label(format_resp(self.cached.battery_level, 16.0));
                     ui.label(format_resp(self.cached.charging_status, 16.0));
                     ui.label(format_resp(self.cached.headset_status, 16.0));
                     ui.label(format_resp(self.cached.shutdown_time, 16.0));

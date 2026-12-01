@@ -110,13 +110,15 @@ impl Default for GuiDeviceInfo {
 }
 
 pub struct State {
-    is_synced: bool
+    is_synced: bool,
+    debug_mode: bool
 }
 
 impl Default for State {
     fn default() -> Self {
         Self {
-            is_synced: false
+            is_synced: false,
+            debug_mode: false
         }
     }
 }
@@ -199,9 +201,18 @@ impl eframe::App for Gui {
                         ui.send_viewport_cmd(egui::ViewportCommand::Close);
                     }
                 });
+
+                ui.menu_button("Debug", |ui| {
+                    ui.checkbox(&mut self.state.debug_mode, "Enable egui Debugging window");
+                });
             });
         });
 
+        if self.state.debug_mode {
+            let context = ui.ctx();
+            egui::Window::new("Debug").show(context, |ui| { context.inspection_ui(ui); });
+        }
+    
         egui::CentralPanel::default().show(ui, |ui| {
             ui.add_space(5.0);
 

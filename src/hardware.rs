@@ -249,7 +249,20 @@ pub struct HeadsetInfo {
     pub sidetone_volume: Option<Response>,
     pub noisegate_status: Option<Response>,
     pub microphone_status: Option<Response>,
-    pub shutdown_time: Option<Response>
+    pub shutdown_time: Option<Response>,
+    pub connection_info: Option<ConnectionInfo>
+}
+
+#[derive(Debug)]
+pub struct ConnectionInfo {
+    product_string: String,
+    vendor_id: u16,
+    product_id: u16,
+    path: String,
+    interface_number: i32,
+    bus_type: hidapi::BusType,
+    usage: u16,
+    usage_page: u16
 }
 
 #[derive(Debug, PartialEq, Copy, Clone)]
@@ -297,7 +310,8 @@ impl HeadsetInfo {
             sidetone_volume: None,
             noisegate_status: None,
             microphone_status: None,
-            shutdown_time: None
+            shutdown_time: None,
+            connection_info: None
         })
     }
 

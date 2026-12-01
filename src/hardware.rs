@@ -471,7 +471,7 @@ impl HeadsetInfo {
     }
     
     #[instrument(level = "debug", skip_all)]
-    pub fn about_device(&self) -> Result<(), HeadsetError> {
+    pub fn about_device(&mut self) -> Result<(), HeadsetError> {
         debug!("grabbing device information");
 
         match self.handle.get_device_info() {
@@ -487,6 +487,20 @@ impl HeadsetInfo {
                 info!("{:<27} {}", "serial number:", info.serial_number().unwrap_or("unknown"));
                 info!("{:<27} {}", "path:", info.path().to_str().unwrap_or("unknown"));
                 info!("{:-^60}", " end of info ");
+
+                let connection = ConnectionInfo {
+                    product_string: format!("{}", info.product_string().unwrap_or("unknown")),
+                    vendor_id: info.vendor_id(),
+                    product_id: info.product_id(),
+                    path: format!("{}", info.path().to_str().unwrap_or("unknown")),
+                    interface_number: info.interface_number(),
+                    bus_type: info.bus_type(),
+                    usage: info.usage(),
+                    usage_page: info.usage_page()
+                };
+
+                self.connection_info = Some(connection);
+
                 Ok(())
             }
             Err(error) => Err(HeadsetError::HidApiError { msg: error.to_string() })

@@ -1,5 +1,5 @@
 use std::fmt;
-use eframe::{egui, UserEvent, egui::Context};
+use eframe::{egui, UserEvent, egui::Context, egui::WidgetText};
 use tracing::{warn, trace, instrument};
 use crate::{ThreadMessage, hardware::Response, Arc, Mutex};
 use crossbeam_channel::{Sender, Receiver};
@@ -8,6 +8,10 @@ use winit::event_loop::{ControlFlow, EventLoop};
 fn new_rich_text(string: &str, size: f32) -> egui::RichText {
     egui::RichText::new(string).size(size)
 }
+
+// fn new_text(string: &str, size: f32) -> egui::WidgetText {
+//     egui::WidgetText::Text(format!("{}", string)).size(size)
+// }
 
 fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), ()> {
     sender.clone().send(ThreadMessage::Context(context)).unwrap();
@@ -173,14 +177,16 @@ impl eframe::App for Gui {
             self.cached = snapshot.clone();
         }
         
-        let devstate = format!("current device state: {}", self.state);
         egui::ProgressBar::new(1.0);
 
         egui::CentralPanel::default().show(ui, |ui| {
-            match self.state.is_synced {
-                true => ui.label(new_rich_text(&devstate, 15.0).color(egui::Color32::from_rgb(24, 195, 24))),
-                false => ui.label(new_rich_text(&devstate, 15.0).color(egui::Color32::RED))
-            };
+            ui.label(egui::WidgetText::concat(
+                ui,
+                [
+                    new_rich_text("current device state: ", 15.0),
+                    new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::from_rgb(24, 195, 24))
+                ]
+            ));
 
             if self.cached == GuiDeviceInfo::default() {
                 ui.label("device information currently not in sync");

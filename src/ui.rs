@@ -9,9 +9,13 @@ fn new_rich_text(string: &str, size: f32) -> egui::RichText {
     egui::RichText::new(string).size(size)
 }
 
-// fn new_text(string: &str, size: f32) -> egui::WidgetText {
-//     egui::WidgetText::Text(format!("{}", string)).size(size)
-// }
+fn new_text(string: &str, size: f32) -> egui::WidgetText {
+    egui::WidgetText::Text(format!("{}", string)).size(size)
+}
+
+fn format_resp(resp: Response, size: f32) -> egui::WidgetText {
+    egui::WidgetText::Text(format!("{}", resp)).size(size)
+}
 
 fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), ()> {
     sender.clone().send(ThreadMessage::Context(context)).unwrap();
@@ -176,7 +180,7 @@ impl eframe::App for Gui {
         if let Ok(snapshot) = self.device.try_lock() {
             self.cached = snapshot.clone();
         }
-        
+
         egui::ProgressBar::new(1.0);
 
         egui::CentralPanel::default().show(ui, |ui| {
@@ -191,17 +195,16 @@ impl eframe::App for Gui {
             if self.cached == GuiDeviceInfo::default() {
                 ui.label("device information currently not in sync");
             } else {
-                egui::CollapsingHeader::new("device information")
+                egui::CollapsingHeader::new(new_text("device information", 20.0))
                 .default_open(true)
                 .show(ui, |ui| {
-                    ui.label(format!("{}", self.cached.battery_level));
-                    ui.label(format!("{}", self.cached.charging_status));
-                    ui.label(format!("{}", self.cached.headset_status));
-                    ui.label(format!("{}", self.cached.shutdown_time));
-                    ui.label(format!("{}", self.cached.sidetone_status));
-                    ui.label(format!("{}", self.cached.sidetone_volume));
-                    ui.label(format!("{}", self.cached.noisegate_status));
-                    ui.label(format!("{}", self.cached.microphone_status));
+                    ui.label(format_resp(self.cached.charging_status, 16.0));
+                    ui.label(format_resp(self.cached.headset_status, 16.0));
+                    ui.label(format_resp(self.cached.shutdown_time, 16.0));
+                    ui.label(format_resp(self.cached.sidetone_status, 16.0));
+                    ui.label(format_resp(self.cached.sidetone_volume, 16.0));
+                    ui.label(format_resp(self.cached.noisegate_status, 16.0));
+                    ui.label(format_resp(self.cached.microphone_status, 16.0));
                 });
             }
         });

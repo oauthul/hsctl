@@ -174,15 +174,20 @@ impl eframe::App for Gui {
         }
         
         let devstate = format!("current device state: {}", self.state);
+        egui::ProgressBar::new(1.0);
 
         egui::CentralPanel::default().show(ui, |ui| {
-            ui.label(new_rich_text(&devstate, 24.0));
+            match self.state.is_synced {
+                true => ui.label(new_rich_text(&devstate, 15.0).color(egui::Color32::from_rgb(24, 195, 24))),
+                false => ui.label(new_rich_text(&devstate, 15.0).color(egui::Color32::RED))
+            };
 
             if self.cached == GuiDeviceInfo::default() {
-                ui.label(new_rich_text("device information not in sync yet", 24.0));
+                ui.label("device information currently not in sync");
             } else {
-                ui.vertical(|ui| {
-                    ui.label(new_rich_text("device information:", 24.0));
+                egui::CollapsingHeader::new("device information")
+                .default_open(true)
+                .show(ui, |ui| {
                     ui.label(format!("{}", self.cached.battery_level));
                     ui.label(format!("{}", self.cached.charging_status));
                     ui.label(format!("{}", self.cached.headset_status));
@@ -192,7 +197,7 @@ impl eframe::App for Gui {
                     ui.label(format!("{}", self.cached.noisegate_status));
                     ui.label(format!("{}", self.cached.microphone_status));
                 });
-            }           
+            }
         });
     }
 

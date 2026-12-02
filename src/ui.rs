@@ -5,13 +5,6 @@ use crate::{ThreadMessage, hardware::Response, hardware::ConnectionInfo, Arc, Mu
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
-pub enum ConnectionInfoTypes {
-    u16,
-    String,
-    FormattableBusType,
-    i32
-}
-
 fn new_rich_text(string: &str, size: f32) -> egui::RichText {
     egui::RichText::new(string).size(size)
 }
@@ -28,10 +21,6 @@ fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), (
     sender.clone().send(ThreadMessage::Context(context)).unwrap();
 
     Ok(())
-}
-
-fn get_type<T: std::fmt::Display>(val: &T) -> &T {
-    val
 }
 
 fn convert_battery_to_float(battery_resp: Response) -> f32 {

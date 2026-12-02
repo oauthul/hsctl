@@ -78,7 +78,7 @@ To use hsctl, you can compile it using the instructions below.
 
 ### Installing the Rust compiler
 If you haven't done so already, install the Rust compiler [here](https://rust-lang.org/tools/install/).<br>
-At minimum, you need Rust 1.92.0.
+At minimum, you need Rust 1.95.0.
 
 ### Cloning the repository
 Clone the repository:

@@ -253,6 +253,28 @@ pub struct HeadsetInfo {
     pub connection_info: Option<ConnectionInfo>
 }
 
+#[derive(Debug, Clone)]
+pub struct FormattableBusType(hidapi::BusType);
+
+impl PartialEq for FormattableBusType {
+    fn eq(&self, other: &Self) -> bool {
+        std::mem::discriminant(&self.0) == std::mem::discriminant(&other.0)
+    }
+}
+
+impl std::fmt::Display for FormattableBusType {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        match self.0 {
+            hidapi::BusType::Unknown => write!(formatter, "unknown bus type"),
+            hidapi::BusType::Usb => write!(formatter, "Usb"),
+            hidapi::BusType::Bluetooth => write!(formatter, "Bluetooth"),
+            hidapi::BusType::I2c => write!(formatter, "I2c"),
+            hidapi::BusType::Spi => write!(formatter, "Spi")
+        }
+    }
+}
+
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
     product_string: String,
@@ -260,7 +282,7 @@ pub struct ConnectionInfo {
     product_id: u16,
     path: String,
     interface_number: i32,
-    bus_type: hidapi::BusType,
+    bus_type: FormattableBusType,
     usage: u16,
     usage_page: u16
 }
@@ -494,7 +516,7 @@ impl HeadsetInfo {
                     product_id: info.product_id(),
                     path: format!("{}", info.path().to_str().unwrap_or("unknown")),
                     interface_number: info.interface_number(),
-                    bus_type: info.bus_type(),
+                    bus_type: FormattableBusType(info.bus_type()),
                     usage: info.usage(),
                     usage_page: info.usage_page()
                 };

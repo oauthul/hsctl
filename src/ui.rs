@@ -8,7 +8,7 @@ use winit::event_loop::{ControlFlow, EventLoop};
 macro_rules! format_connection {
     ($self:ident, $field:ident) => {
         if let Some(ref info) = $self.cached.connection_info {
-            format!("{}", info.$field)
+            parse_type(&info.$field)
         } else {
             format!("n/a")
         }
@@ -33,6 +33,10 @@ fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), (
     sender.clone().send(ThreadMessage::Context(context)).unwrap();
 
     Ok(())
+}
+
+fn parse_type<T: std::fmt::Display>(val: &T) -> String {
+    format!("{}", val)
 }
 
 fn convert_battery_to_float(battery_resp: Response) -> f32 {
@@ -294,7 +298,7 @@ impl eframe::App for Gui {
                         ui.end_row();
 
                         ui.label("vendor id:");
-                        ui.label(format!("{:#X}", format_connection!(self, vendor_id)));
+                        ui.label(format_connection!(self, vendor_id));
                         ui.end_row();
 
                         ui.label("product id:");

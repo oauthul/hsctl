@@ -289,11 +289,13 @@ impl eframe::App for Gui {
                 .default_open(true)
                 .show(ui, |ui| {
                     ui.label(format_connection!(self, product_string));
-                    ui.label(format_connection!(self, product_string));
-                    ui.label(format_connection!(self, product_string));
-                    ui.label(format_connection!(self, product_string));
-                    ui.label(format_connection!(self, product_string));
-                    ui.label(format_connection!(self, product_string));
+                    ui.label(format_connection!(self, vendor_id));
+                    ui.label(format_connection!(self, product_id));
+                    ui.label(format_connection!(self, usage));
+                    ui.label(format_connection!(self, usage_page));
+                    ui.label(format_connection!(self, bus_type));
+                    ui.label(format_connection!(self, interface_number));
+                    ui.label(format_connection!(self, path));
 
                 });
 

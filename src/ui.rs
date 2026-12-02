@@ -5,6 +5,18 @@ use crate::{ThreadMessage, hardware::Response, hardware::ConnectionInfo, Arc, Mu
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
+macro_rules! format_connection {
+    ($self:ident, $field:ident) => {
+        if let Some(ref info) = $self.cached.connection_info {
+            format!("{}", info.$field)
+        } else {
+            format!("n/a")
+        }
+
+    }
+}
+
+
 fn new_rich_text(string: &str, size: f32) -> egui::RichText {
     egui::RichText::new(string).size(size)
 }
@@ -201,6 +213,7 @@ impl Gui {
             cached: cached_state
         }
     }
+
 }
 
 impl eframe::App for Gui {
@@ -230,51 +243,65 @@ impl eframe::App for Gui {
         }
 
         egui::CentralPanel::default().show(ui, |ui| {
-            ui.add_space(5.0);
+            egui::ScrollArea::vertical().show(ui, |ui| {
+                ui.add_space(5.0);
 
-            ui.label(egui::WidgetText::concat(
-                ui,
-                [
-                    new_rich_text("current device state: ", 15.0),
-                    match self.state.is_synced {
-                        true => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::from_rgb(24, 195, 24)),
-                        false => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::DARK_RED)
-                    },
-                ]
-            ));
+                ui.label(egui::WidgetText::concat(
+                    ui,
+                    [
+                        new_rich_text("current device state: ", 15.0),
+                        match self.state.is_synced {
+                            true => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::from_rgb(24, 195, 24)),
+                            false => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::DARK_RED)
+                        },
+                    ]
+                ));
 
-            ui.add_space(10.0);
+                ui.add_space(10.0);
 
-            ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
-                    .desired_width(250.0)
-                    .desired_height(22.0)
-                    .show_percentage()
-                    .text("battery level"));
+                ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
+                        .desired_width(250.0)
+                        .desired_height(22.0)
+                        .show_percentage()
+                        .text("battery level"));
 
-            ui.add_space(10.0);
+                ui.add_space(10.0);
 
-            if self.cached == GuiDeviceInfo::default() {
-                ui.label(new_text("device information currently not in sync", 20.0).weak());
-            } else {
-                egui::CollapsingHeader::new(new_text("device information", 20.0))
+                if self.cached == GuiDeviceInfo::default() {
+                    ui.label(new_text("device information currently not in sync", 20.0).weak());
+                } else {
+                    egui::CollapsingHeader::new(new_text("device information", 20.0))
+                    .default_open(true)
+                    .show(ui, |ui| {
+                        ui.label(format_resp(self.cached.battery_level, 16.0));
+                        ui.label(format_resp(self.cached.charging_status, 16.0));
+                        ui.label(format_resp(self.cached.headset_status, 16.0));
+                        ui.label(format_resp(self.cached.shutdown_time, 16.0));
+                        ui.label(format_resp(self.cached.sidetone_status, 16.0));
+                        ui.label(format_resp(self.cached.sidetone_volume, 16.0));
+                        ui.label(format_resp(self.cached.noisegate_status, 16.0));
+                        ui.label(format_resp(self.cached.microphone_status, 16.0));
+                    });
+   
+                }
+
+                egui::CollapsingHeader::new(new_text("connection information", 20.0))
                 .default_open(true)
                 .show(ui, |ui| {
-                    ui.label(format_resp(self.cached.battery_level, 16.0));
-                    ui.label(format_resp(self.cached.charging_status, 16.0));
-                    ui.label(format_resp(self.cached.headset_status, 16.0));
-                    ui.label(format_resp(self.cached.shutdown_time, 16.0));
-                    ui.label(format_resp(self.cached.sidetone_status, 16.0));
-                    ui.label(format_resp(self.cached.sidetone_volume, 16.0));
-                    ui.label(format_resp(self.cached.noisegate_status, 16.0));
-                    ui.label(format_resp(self.cached.microphone_status, 16.0));
-                });
-            }
+                    ui.label(format_connection!(self, product_string));
+                    ui.label(format_connection!(self, product_string));
+                    ui.label(format_connection!(self, product_string));
+                    ui.label(format_connection!(self, product_string));
+                    ui.label(format_connection!(self, product_string));
+                    ui.label(format_connection!(self, product_string));
 
-            ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
-                ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
-                ui.label(new_text(&format!("detected system: {}", EguiOsType(ui.ctx().os())), 12.0).weak());
+                });
+
+                ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
+                    ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
+                    ui.label(new_text(&format!("detected system: {}", EguiOsType(ui.ctx().os())), 12.0).weak());
+                });
             });
         });
     }
-
 }

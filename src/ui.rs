@@ -175,7 +175,7 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
     };
 
     let eventloop = EventLoop::<UserEvent>::with_user_event().build()?;
-    eventloop.set_control_flow(ControlFlow::Poll);
+    eventloop.set_control_flow(ControlFlow::Wait);
 
     let mut winit_app = eframe::create_native(
         "hsctl",

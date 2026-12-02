@@ -287,6 +287,8 @@ impl std::fmt::Display for ConnectionInfo {
     }
 }
 
+struct FormatToUpperHex(u16);
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
     pub product_string: String,

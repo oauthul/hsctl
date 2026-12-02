@@ -277,14 +277,14 @@ impl std::fmt::Display for FormattableBusType {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
-    product_string: String,
-    vendor_id: u16,
-    product_id: u16,
-    path: String,
-    interface_number: i32,
-    bus_type: FormattableBusType,
-    usage: u16,
-    usage_page: u16
+    pub product_string: String,
+    pub vendor_id: u16,
+    pub product_id: u16,
+    pub path: String,
+    pub interface_number: i32,
+    pub bus_type: FormattableBusType,
+    pub usage: u16,
+    pub usage_page: u16
 }
 
 #[derive(Debug, PartialEq, Copy, Clone)]

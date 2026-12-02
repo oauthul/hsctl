@@ -73,7 +73,7 @@ fn get_info_and_sync(
 
     trace!("broke from loop! cached information: {:?}", device);
     if let Ok(snapshot) = device.try_lock() {
-            *cached_state = snapshot.clone();
+        *cached_state = snapshot.clone();
     }
 
     Ok(())

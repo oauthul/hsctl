@@ -28,8 +28,7 @@ enum ThreadMessage {
     Ready,
     Set { command: hardware::Commands, param: Option<u8> },
     Context(Context),
-    GuiDeviceStruct(Arc<Mutex<GuiDeviceInfo>>),
-    ConnectionInfo(hardware::ConnectionInfo)
+    GuiDeviceStruct(Arc<Mutex<GuiDeviceInfo>>)
 }
 
 

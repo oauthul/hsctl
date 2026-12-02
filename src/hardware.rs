@@ -274,6 +274,13 @@ impl std::fmt::Display for FormattableBusType {
     }
 }
 
+impl std::fmt::Display for ConnectionInfo {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        match self {
+            ConnectionInfo { product_string, .. } => write!(formatter, "{}", self.product_string)
+        }
+    }
+}
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {

@@ -540,6 +540,13 @@ impl HeadsetInfo {
         try_update_field!(self, microphone_status, gui_info);
         try_update_field!(self, shutdown_time, gui_info);
 
+        trace!("updating ui field state: {:?}", &self.connection_info);
+        if let Ok(mut locked_struct) = gui_info.lock() {
+            locked_struct.connection_info = self.connection_info.clone();
+        } else {
+            return Err(HeadsetError::GuiError)
+        }
+
         Ok(())
     }
 

@@ -243,7 +243,7 @@ impl eframe::App for Gui {
         }
 
         egui::CentralPanel::default().show(ui, |ui| {
-            egui::ScrollArea::vertical().show(ui, |ui| {
+            egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
                 ui.add_space(5.0);
 
                 ui.label(egui::WidgetText::concat(

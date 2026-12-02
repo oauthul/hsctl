@@ -72,7 +72,7 @@ fn get_info_and_sync(
                 _ => ()
             },
 
-            Err(_) => ()
+            Err(_) => return Err(())
         }
     }
 

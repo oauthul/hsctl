@@ -277,7 +277,14 @@ impl std::fmt::Display for FormattableBusType {
 impl std::fmt::Display for ConnectionInfo {
     fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
-            ConnectionInfo { product_string, .. } => write!(formatter, "{}", self.product_string)
+            ConnectionInfo { product_string, .. } => write!(formatter, "{}", self.product_string),
+            ConnectionInfo { vendor_id, .. } => write!(formatter, "{:#X}", self.vendor_id),
+            ConnectionInfo { product_id, .. } => write!(formatter, "{:#X}", self.product_id),
+            ConnectionInfo { path, .. } => write!(formatter, "{}", self.path),
+            ConnectionInfo { interface_number, .. } => write!(formatter, "{}", self.interface_number),
+            ConnectionInfo { bus_type, .. } => write!(formatter, "{}", self.bus_type),
+            ConnectionInfo { usage, .. } => write!(formatter, "{:#X}", self.usage),
+            ConnectionInfo { usage_page, .. } => write!(formatter, "{:#X}", self.usage_page),
         }
     }
 }

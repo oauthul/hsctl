@@ -288,15 +288,39 @@ impl eframe::App for Gui {
                 egui::CollapsingHeader::new(new_text("connection information", 20.0))
                 .default_open(true)
                 .show(ui, |ui| {
-                    ui.label(format_connection!(self, product_string));
-                    ui.label(format_connection!(self, vendor_id));
-                    ui.label(format_connection!(self, product_id));
-                    ui.label(format_connection!(self, usage));
-                    ui.label(format_connection!(self, usage_page));
-                    ui.label(format_connection!(self, bus_type));
-                    ui.label(format_connection!(self, interface_number));
-                    ui.label(format_connection!(self, path));
+                    egui::Grid::new("connection_info_grid").show(ui, |ui| {
+                        ui.label("product string:");
+                        ui.label(format_connection!(self, product_string));
+                        ui.end_row();
 
+                        ui.label("vendor id:");
+                        ui.label(format!("{:#X}", format_connection!(self, vendor_id)));
+                        ui.end_row();
+
+                        ui.label("product id:");
+                        ui.label(format_connection!(self, product_id));
+                        ui.end_row();
+
+                        ui.label("usage:");
+                        ui.label(format_connection!(self, usage));
+                        ui.end_row();
+
+                        ui.label("usage page:");
+                        ui.label(format_connection!(self, usage_page));
+                        ui.end_row();
+
+                        ui.label("bus type:");
+                        ui.label(format_connection!(self, bus_type));
+                        ui.end_row();
+
+                        ui.label("interface number:");
+                        ui.label(format_connection!(self, interface_number));
+                        ui.end_row();
+
+                        ui.label("path:");
+                        ui.label(format_connection!(self, path));
+                        ui.end_row();
+                    });
                 });
 
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {

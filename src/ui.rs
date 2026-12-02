@@ -1,7 +1,7 @@
 use std::fmt;
 use eframe::{egui, UserEvent, egui::Context, egui::WidgetText};
 use tracing::{warn, trace, instrument};
-use crate::{ThreadMessage, hardware::Response, Arc, Mutex};
+use crate::{ThreadMessage, hardware::Response, hardware::ConnectionInfo, Arc, Mutex};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -91,7 +91,8 @@ pub struct GuiDeviceInfo {
     pub sidetone_volume: Response,
     pub noisegate_status: Response,
     pub microphone_status: Response,
-    pub shutdown_time: Response
+    pub shutdown_time: Response,
+    pub connection_info: Option<ConnectionInfo>
 }
 
 impl Default for GuiDeviceInfo {
@@ -104,7 +105,8 @@ impl Default for GuiDeviceInfo {
             sidetone_volume: Response::Unset,
             noisegate_status: Response::Unset,
             microphone_status: Response::Unset,
-            shutdown_time: Response::Unset
+            shutdown_time: Response::Unset,
+            connection_info: None
         }
     }
 }

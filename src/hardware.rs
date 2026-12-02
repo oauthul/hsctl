@@ -253,7 +253,7 @@ pub struct HeadsetInfo {
     pub connection_info: Option<ConnectionInfo>
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
     product_string: String,
     vendor_id: u16,

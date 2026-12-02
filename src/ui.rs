@@ -5,17 +5,12 @@ use crate::{ThreadMessage, hardware::Response, hardware::ConnectionInfo, Arc, Mu
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
-macro_rules! format_connection {
-    ($self:ident, $field:ident) => {
-        if let Some(ref info) = $self.cached.connection_info {
-            parse_type(&info.$field)
-        } else {
-            format!("n/a")
-        }
-
-    }
+pub enum ConnectionInfoTypes {
+    u16,
+    String,
+    FormattableBusType,
+    i32
 }
-
 
 fn new_rich_text(string: &str, size: f32) -> egui::RichText {
     egui::RichText::new(string).size(size)
@@ -35,8 +30,8 @@ fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), (
     Ok(())
 }
 
-fn parse_type<T: std::fmt::Display>(val: &T) -> String {
-    format!("{}", val)
+fn get_type<T: std::fmt::Display>(val: &T) -> &T {
+    val
 }
 
 fn convert_battery_to_float(battery_resp: Response) -> f32 {
@@ -294,35 +289,35 @@ impl eframe::App for Gui {
                 .show(ui, |ui| {
                     egui::Grid::new("connection_info_grid").show(ui, |ui| {
                         ui.label("product string:");
-                        ui.label(format_connection!(self, product_string));
+                        ui.label(self.cached.connection_info.as_ref().unwrap().product_string.clone());
                         ui.end_row();
 
                         ui.label("vendor id:");
-                        ui.label(format_connection!(self, vendor_id));
+                        ui.label("");
                         ui.end_row();
 
                         ui.label("product id:");
-                        ui.label(format_connection!(self, product_id));
+                        ui.label("");
                         ui.end_row();
 
                         ui.label("usage:");
-                        ui.label(format_connection!(self, usage));
+                        ui.label("");
                         ui.end_row();
 
                         ui.label("usage page:");
-                        ui.label(format_connection!(self, usage_page));
+                        ui.label("");
                         ui.end_row();
 
                         ui.label("bus type:");
-                        ui.label(format_connection!(self, bus_type));
+                        ui.label("");
                         ui.end_row();
 
                         ui.label("interface number:");
-                        ui.label(format_connection!(self, interface_number));
+                        ui.label("");
                         ui.end_row();
 
                         ui.label("path:");
-                        ui.label(format_connection!(self, path));
+                        ui.label("");
                         ui.end_row();
                     });
                 });

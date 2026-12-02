@@ -217,7 +217,7 @@ impl eframe::App for Gui {
                 });
 
                 ui.menu_button("Debug", |ui| {
-                    ui.checkbox(&mut self.state.debug_mode, "Enable egui Debugging window");
+                    ui.checkbox(&mut self.state.debug_mode, "Enable egui Debugging Window");
                 });
             });
         });

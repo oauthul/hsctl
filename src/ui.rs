@@ -282,7 +282,7 @@ impl eframe::App for Gui {
                         ui.end_row();
 
                         ui.label("vendor id:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().vendor_id));
                         ui.end_row();
 
                         ui.label("product id:");

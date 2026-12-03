@@ -152,13 +152,31 @@ pub struct Gui {
     cached: GuiDeviceInfo
 }
 
+fn build_event_loop() -> Result<EventLoop<UserEvent>, winit::error::EventLoopError> {
+    let mut builder = EventLoop::<UserEvent>::with_user_event();
+
+    #[cfg(target_os = "linux")]
+    {
+        use winit::platform::x11::EventLoopBuilderExtX11;
+
+        let native = std::env::var_os("HSCTL_WAYLAND").is_some();
+        let has_x11 = std::env::var_os("DISPLAY").is_some_and(|v| !v.is_empty());
+        if !native && has_x11 {
+            builder.with_x11();
+        }
+    }
+
+    builder.build()
+}
+
 pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default().with_inner_size([900.0, 400.0]),
         ..Default::default()
     };
 
-    let eventloop = EventLoop::<UserEvent>::with_user_event().build()?;
+    
+    let eventloop = build_event_loop()?;
     eventloop.set_control_flow(ControlFlow::Wait);
 
     let mut winit_app = eframe::create_native(
@@ -206,7 +224,7 @@ impl Gui {
 
 impl eframe::App for Gui {
     #[instrument(level = "debug", skip_all)]
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         if let Ok(snapshot) = self.device.try_lock() {
             self.cached = snapshot.clone();
         }

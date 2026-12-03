@@ -159,9 +159,18 @@ fn build_event_loop() -> Result<EventLoop<UserEvent>, winit::error::EventLoopErr
     {
         use winit::platform::x11::EventLoopBuilderExtX11;
 
-        let native = std::env::var_os("HSCTL_WAYLAND").is_some();
         let has_x11 = std::env::var_os("DISPLAY").is_some_and(|v| !v.is_empty());
+        if has_x11 {
+            trace!("x11 display variable found! using x11 is possible");
+        }
+
+        let native = std::env::var_os("HSCTL_WAYLAND").is_some();
+        if native {
+            trace!("wayland environment variable is set! using wayland instead of x11");
+        }
+
         if !native && has_x11 {
+            trace!("using x11 to render the gui!");
             builder.with_x11();
         }
     }

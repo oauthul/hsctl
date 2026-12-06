@@ -295,16 +295,22 @@ impl std::fmt::Display for FormatToUpperHex {
     }
 }
 
+impl PartialEq for FormatToUpperHex {
+    fn eq(&self, other: &Self) -> bool {
+        std::mem::discriminant(&self.0) == std::mem::discriminant(&other.0)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
     pub product_string: String,
-    pub vendor_id: u16,
-    pub product_id: u16,
+    pub vendor_id: FormatToUpperHex,
+    pub product_id: FormatToUpperHex,
     pub path: String,
     pub interface_number: i32,
     pub bus_type: FormattableBusType,
-    pub usage: u16,
-    pub usage_page: u16
+    pub usage: FormatToUpperHex,
+    pub usage_page: FormatToUpperHex
 }
 
 #[derive(Debug, PartialEq, Copy, Clone)]

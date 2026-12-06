@@ -302,6 +302,12 @@ impl PartialEq for FormatToUpperHex {
     }
 }
 
+impl fmt::UpperHex for FormatToUpperHex {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::UpperHex::fmt(&self.0, f)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
     pub product_string: String,

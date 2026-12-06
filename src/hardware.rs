@@ -288,7 +288,7 @@ impl std::fmt::Display for ConnectionInfo {
 }
 
 #[derive(Debug, Clone)]
-struct FormatToUpperHex(u16);
+pub struct FormatToUpperHex(u16);
 
 impl std::fmt::Display for FormatToUpperHex {
     fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {

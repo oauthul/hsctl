@@ -313,27 +313,27 @@ impl eframe::App for Gui {
                         ui.end_row();
 
                         ui.label("product id:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().product_id));
                         ui.end_row();
 
                         ui.label("usage:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().usage));
                         ui.end_row();
 
                         ui.label("usage page:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().usage_page));
                         ui.end_row();
 
                         ui.label("bus type:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().bus_type));
                         ui.end_row();
 
                         ui.label("interface number:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().interface_number));
                         ui.end_row();
 
                         ui.label("path:");
-                        ui.label("");
+                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().path));
                         ui.end_row();
                     });
                 });

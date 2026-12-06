@@ -289,6 +289,12 @@ impl std::fmt::Display for ConnectionInfo {
 
 struct FormatToUpperHex(u16);
 
+impl std::fmt::Display for FormatToUpperHex {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(formatter, "{:#X}", self.0)
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct ConnectionInfo {
     pub product_string: String,

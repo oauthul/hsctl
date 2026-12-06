@@ -297,9 +297,7 @@ impl std::fmt::Display for FormatToUpperHex {
 }
 
 impl PartialEq for FormatToUpperHex {
-    fn eq(&self, other: &Self) -> bool {
-        std::mem::discriminant(&self.0) == std::mem::discriminant(&other.0)
-    }
+    fn eq(&self, other: &Self) -> bool { *self == *other }
 }
 
 impl fmt::UpperHex for FormatToUpperHex {

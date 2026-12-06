@@ -287,17 +287,13 @@ impl std::fmt::Display for ConnectionInfo {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct FormatToUpperHex(u16);
 
 impl std::fmt::Display for FormatToUpperHex {
     fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(formatter, "{:#X}", self.0)
     }
-}
-
-impl PartialEq for FormatToUpperHex {
-    fn eq(&self, other: &Self) -> bool { *self == *other }
 }
 
 impl fmt::UpperHex for FormatToUpperHex {

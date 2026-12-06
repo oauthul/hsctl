@@ -538,13 +538,13 @@ impl HeadsetInfo {
 
                 let connection = ConnectionInfo {
                     product_string: format!("{}", info.product_string().unwrap_or("unknown")),
-                    vendor_id: info.vendor_id(),
-                    product_id: info.product_id(),
+                    vendor_id: FormatToUpperHex(info.vendor_id()),
+                    product_id: FormatToUpperHex(info.product_id()),
                     path: format!("{}", info.path().to_str().unwrap_or("unknown")),
                     interface_number: info.interface_number(),
                     bus_type: FormattableBusType(info.bus_type()),
-                    usage: info.usage(),
-                    usage_page: info.usage_page()
+                    usage: FormatToUpperHex(info.usage()),
+                    usage_page: FormatToUpperHex(info.usage_page())
                 };
 
                 self.connection_info = Some(connection);

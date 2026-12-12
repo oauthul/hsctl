@@ -301,7 +301,7 @@ impl eframe::App for Gui {
                 }
 
                 egui::CollapsingHeader::new(new_text("connection information", 20.0))
-                .default_open(true)
+                .default_open(false)
                 .show(ui, |ui| {
                     egui::Grid::new("connection_info_grid").show(ui, |ui| {
                         ui.label("product string:");

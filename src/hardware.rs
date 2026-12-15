@@ -694,12 +694,14 @@ impl HeadsetInfo {
                 }
             }
 
-            if let Some(charging) = self.charging_status {
+            let temp_struct = &self;
+
+            if let Some(charging) = temp_struct.charging_status {
                 if charging == Response::ChargingStatus(true) {
                     thread::spawn(move || {
-                        if let Ok(battery) = self.query(Commands::GetBatteryLevel, None) {
+                        if let Ok(battery) = temp_struct.query(Commands::GetBatteryLevel, None) {
                             info!("{}", battery);
-                            self.battery_level = Some(battery)
+                            temp_struct.battery_level = Some(battery)
                         }
                     });
                 }

@@ -1,4 +1,5 @@
 use std::fmt;
+use std::thread;
 use eframe::egui::Context;
 use tracing::{info, debug, warn, trace, instrument};
 use std::thread::spawn;
@@ -695,7 +696,12 @@ impl HeadsetInfo {
 
             if let Some(charging) = self.charging_status {
                 if charging == Response::ChargingStatus(true) {
-                    execute!(self, battery_level, Commands::GetBatteryLevel);
+                    thread::spawn(move || {
+                        if let Ok(battery) = self.query(Commands::GetBatteryLevel, None) {
+                            info!("{}", battery);
+                            self.battery_level = Some(battery)
+                        }
+                    });
                 }
             }
         }

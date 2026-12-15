@@ -695,7 +695,7 @@ impl HeadsetInfo {
 
             if let Some(charging) = self.charging_status {
                 if charging == Response::ChargingStatus(true) {
-                        
+                    execute!(self, battery_level, Commands::GetBatteryLevel);
                 }
             }
         }

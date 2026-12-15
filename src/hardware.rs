@@ -665,7 +665,7 @@ impl HeadsetInfo {
         info!("starting background listener");
 
         loop {
-            match self.handle.read(&mut buf) {
+            match self.handle.read_timeout(&mut buf, 20) {
                 Ok(READ_EMPTY) => (),
                 Ok(_) => {
                     trace!("started command parsing request");
@@ -695,7 +695,7 @@ impl HeadsetInfo {
 
             if let Some(charging) = self.charging_status {
                 if charging == Response::ChargingStatus(true) {
-                            
+                        
                 }
             }
         }

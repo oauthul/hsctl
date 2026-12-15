@@ -685,12 +685,17 @@ impl HeadsetInfo {
                         }
                         
                     }
-
                     context.request_repaint();
                     buf = [0u8; 20];
                 },
                 Err(error) => {
                     return Err(HeadsetError::HidApiError { msg: error.to_string() })
+                }
+            }
+
+            if let Some(charging) = self.charging_status {
+                if charging == Response::ChargingStatus(true) {
+                            
                 }
             }
         }

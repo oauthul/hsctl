@@ -127,9 +127,9 @@ fn check_arguments() -> Option<HashMap<Commands, u8>> {
 
 #[instrument(level = "debug", skip_all)]
 fn main() { 
-    logger_setup();
-    
     let hash = check_arguments();
+    
+    logger_setup();
     
     let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
     let (gui_tx, hardware_rx) = unbounded::<ThreadMessage>();

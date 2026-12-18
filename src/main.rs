@@ -67,7 +67,7 @@ fn logger_setup() {
 
     match logging {
         Ok(_) => if let Some(level) = level_hint {
-            println!("logging enabled");
+            info!("logging enabled");
             debug!("disabled scopes: smithay_clipboard, calloop_wayland_source, calloop, winit");
             debug!("current verbosity level: {}", level);
             if cfg!(unix) { warn!("unix system detected, device information may be inaccurate") }
@@ -130,7 +130,7 @@ fn main() {
     let hash = check_arguments();
     
     logger_setup();
-    
+
     let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
     let (gui_tx, hardware_rx) = unbounded::<ThreadMessage>();
 

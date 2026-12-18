@@ -27,6 +27,21 @@ hsctl can:
 
 ..and [more](docs/COMMANDS.md).
 
+## Usage
+```
+> hsctl --help
+A lightweight, cross-platform and performant headset monitoring and management application built in Rust.
+
+Usage: hsctl [OPTIONS]
+
+Options:
+      --auto-shutdown <auto-shutdown>        
+      --noisegate-status <noisegate-status>  [possible values: true, false]
+      --sidetone-volume <sidetone-volume>    
+      --sidetone-status <sidetone-status>    [possible values: true, false]
+  -h, --help                                 Print help
+  -V, --version                              Print version
+```
 ## Prerequisites
 
 Before building hsctl, ensure you have the right dependencies for your system.

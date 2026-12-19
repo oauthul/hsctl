@@ -272,19 +272,19 @@ impl eframe::App for Gui {
                     ]
                 ));
 
-                ui.add_space(10.0);
-
-                ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
-                        .desired_width(250.0)
-                        .desired_height(22.0)
-                        .show_percentage()
-                        .text("battery level"));
-
-                ui.add_space(10.0);
-
                 if self.cached == GuiDeviceInfo::default() {
+                    ui.add_space(10.0);
                     ui.label(new_text("device information currently not in sync", 20.0).weak());
                 } else {
+                    ui.add_space(10.0);
+
+                    ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
+                            .desired_width(250.0)
+                            .desired_height(22.0)
+                            .show_percentage()
+                            .text("battery level"));
+
+                    ui.add_space(10.0);
                     egui::CollapsingHeader::new(new_text("device information", 20.0))
                     .default_open(true)
                     .show(ui, |ui| {

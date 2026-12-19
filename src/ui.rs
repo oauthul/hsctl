@@ -202,7 +202,7 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
     Ok(())
 }
 
-fn send_synchonized_struct(&self, device: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), String> {
+fn send_synchonized_struct(device: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), String> {
         if let Some(ref sender) = self.channels.sender {
             match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
                 Ok(_) => Ok(()),

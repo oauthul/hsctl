@@ -41,7 +41,7 @@ fn get_info_and_sync(
     cached_state: &mut GuiDeviceInfo,
     state: &mut State) -> Result<(), ()>
 {
-    sender.send(ThreadMessage::GuiDeviceStruct(device.clone())).unwrap();
+    
     sender.clone().send(ThreadMessage::Ready).unwrap();
     trace!("sent ready state to worker thread");
 
@@ -229,8 +229,15 @@ impl Gui {
         }
     }
 
-    fn send_synchonized_struct(&self, device: Arc<Mutex<GuiDeviceInfo>>) -> () {
-        
+    fn send_synchonized_struct(&self, device: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), String> {
+        if let Some(ref sender) = self.channels.sender {
+            match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
+                Ok(_) => Ok(()),
+                Err(err) => Err(format!("{:?}", err.into_inner()))
+            }
+        } else {
+            Err("failed to send data!".to_string())
+        }
     }    
 }
 

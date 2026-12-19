@@ -621,7 +621,7 @@ impl HeadsetInfo {
     }
 
     #[instrument(level = "debug", skip_all)]
-    pub fn listen_for_updates(&mut self, hardware_tx: Sender<ThreadMessage>, hardware_rx: Receiver<ThreadMessage>) -> Result<(), HeadsetError> {
+    pub fn listen_for_updates(&mut self, hardware_rx: Receiver<ThreadMessage>) -> Result<(), HeadsetError> {
         let mut buf = [0u8; 20];
 
         let context: Context = self.get_context_handle(hardware_rx.clone())?;

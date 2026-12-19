@@ -203,13 +203,9 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
 }
 
 fn send_synchonized_struct(device: Arc<Mutex<GuiDeviceInfo>>, gui_tx: Sender<ThreadMessage>) -> Result<(), String> {
-    if let Some(ref sender) = gui_tx {
-        match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
+    match gui_tx.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
             Ok(_) => Ok(()),
             Err(err) => Err(format!("{:?}", err.into_inner()))
-        }
-    } else {
-        Err("failed to send data!".to_string())
     }
 }  
 

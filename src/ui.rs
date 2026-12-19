@@ -285,6 +285,7 @@ impl eframe::App for Gui {
                             .text("battery level"));
 
                     ui.add_space(10.0);
+                    
                     egui::CollapsingHeader::new(new_text("device information", 20.0))
                     .default_open(true)
                     .show(ui, |ui| {

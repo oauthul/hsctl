@@ -131,7 +131,7 @@ fn main() {
     
     logger_setup();
 
-    let (hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
+    let (_hardware_tx, gui_rx) = unbounded::<ThreadMessage>();
     let (gui_tx, hardware_rx) = unbounded::<ThreadMessage>();
 
     spawn(move || {

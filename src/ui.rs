@@ -34,40 +34,6 @@ fn convert_battery_to_float(battery_resp: Response) -> f32 {
     }
 }
 
-fn get_info_and_sync(
-    device: Arc<Mutex<GuiDeviceInfo>>,
-    sender: Sender<ThreadMessage>,
-    receiver: Receiver<ThreadMessage>,
-    cached_state: &mut GuiDeviceInfo,
-    state: &mut State) -> Result<(), ()>
-{
-    
-    sender.clone().send(ThreadMessage::Ready).unwrap();
-    trace!("sent ready state to worker thread");
-
-    loop {
-        match receiver.recv() {
-            Ok(resp) => match resp {
-                ThreadMessage::Ready => {
-                    trace!("worker thread and ui thread are in sync!");
-                    state.is_synced = true;
-                    break
-                },
-                _ => ()
-            },
-
-            Err(_) => return Err(())
-        }
-    }
-
-    trace!("broke from loop! cached information: {:?}", device);
-    if let Ok(snapshot) = device.try_lock() {
-        *cached_state = snapshot.clone();
-    }
-
-    Ok(())
-}
-
 pub struct ThreadChannel {
     pub sender: Option<Sender<ThreadMessage>>,
     pub receiver: Option<Receiver<ThreadMessage>>

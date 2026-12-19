@@ -601,39 +601,6 @@ impl HeadsetInfo {
     }
 
     #[instrument(level = "debug", skip_all)]
-    pub fn cache_and_update(&mut self,
-                        gui_info: Arc<Mutex<GuiDeviceInfo>>,
-                        hardware_tx: Sender<ThreadMessage>,
-                        hardware_rx: Receiver<ThreadMessage>,
-                        ) -> Result<(), HeadsetError>
-    {
-        trace!("attempting to send initial device information to ui thread");
-
-        loop {
-            let gui_info_clone = gui_info.clone();
-
-            match hardware_rx.recv() {
-                Ok(resp) => match resp {
-                    ThreadMessage::Ready => {
-                        match self.send_initialized_data(gui_info_clone) {
-                            Ok(_) => {
-                                trace!("sent device information to ui thread");
-                                hardware_tx.send(ThreadMessage::Ready).unwrap();
-                                trace!("sent ready state to ui thread");
-                                return Ok(())
-                            }
-                            Err(error) => warn!("unexpected error occurred while sending data to ui thread! {}", error)
-                        }
-                    },
-                    _ => ()
-                },
-
-                Err(_) => ()
-            }
-        }
-    }
-
-    #[instrument(level = "debug", skip_all)]
     pub fn get_shared_instance(&mut self, hardware_rx: Receiver<ThreadMessage>) -> Arc<Mutex<GuiDeviceInfo>> {
         let gui_info: Arc<Mutex<GuiDeviceInfo>>;
 

@@ -660,6 +660,8 @@ impl HeadsetInfo {
         let context: Context = self.get_context_handle(hardware_rx.clone())?;
         let gui_info: Arc<Mutex<GuiDeviceInfo>> = self.get_shared_instance(hardware_rx.clone());
 
+        self.send_initialized_data(gui_info.clone())?;
+
         self.cache_and_update(gui_info.clone(), hardware_tx.clone(), hardware_rx.clone())?;
         context.request_repaint();
 

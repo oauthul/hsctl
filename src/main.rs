@@ -164,7 +164,7 @@ fn main() {
             };
 
             info!("device ready!");
-            if let Err(error) = device.listen_for_updates(hardware_tx.clone(), hardware_rx.clone()) {
+            if let Err(error) = device.listen_for_updates(hardware_rx.clone()) {
                 error!("{} attempting to re-initialize device...", error);
             }
 

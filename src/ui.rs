@@ -253,6 +253,7 @@ impl eframe::App for Gui {
                     ui.add_space(10.0);
                     ui.label(new_text("device information currently not in sync", 20.0).weak());
                 } else {
+                    self.state.is_synced = true;
                     ui.add_space(10.0);
 
                     ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
@@ -275,7 +276,6 @@ impl eframe::App for Gui {
                         ui.label(format_resp(self.cached.noisegate_status, 16.0));
                         ui.label(format_resp(self.cached.microphone_status, 16.0));
                     });
-   
                 }
 
                 if self.state.is_synced == true {

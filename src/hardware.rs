@@ -54,7 +54,7 @@ macro_rules! try_update_field {
         if let Ok(mut locked_struct) = $struct.lock() {
             $self.$field = Some($resp);
             locked_struct.$field = $resp;
-            
+
         } else {
             return Err(HeadsetError::GuiError)
         }
@@ -64,7 +64,7 @@ macro_rules! try_update_field {
         trace!("updating ui field state: {:?}", $self.$field);
         if let Ok(mut locked_struct) = $struct.lock() {
             locked_struct.$field = $self.$field.unwrap();
-            
+
         } else {
             return Err(HeadsetError::GuiError)
         }
@@ -366,7 +366,7 @@ impl HeadsetInfo {
     }
 
     #[instrument(level = "debug", skip_all)]
-    pub fn query_device(&mut self, args: &Option<HashMap<Commands, u8>>) -> Result<(), HeadsetError> {        
+    pub fn query_device(&mut self, args: &Option<HashMap<Commands, u8>>) -> Result<(), HeadsetError> {
         debug!("arguments to execute: {:?}", args);
 
         if let Some(args) = args {
@@ -415,13 +415,13 @@ impl HeadsetInfo {
                 Err(error) => return Err(HeadsetError::HidApiError { msg: error.to_string() })
             }
         }
-        
+
 
         trace!(response = ?buf);
         let resp = Commands::parse(&buf)?;
         sleep_ms(100);
         self.flush_queue(buf)?;
-        
+
         Ok(resp)
     }
 
@@ -439,8 +439,8 @@ impl HeadsetInfo {
 
         loop {
             match self.handle.read(&mut buf) {
-                Ok(READ_EMPTY) => 
-                {   
+                Ok(READ_EMPTY) =>
+                {
                     trace!(buffer = ?buf);
                     debug!("successfully flushed buffer queue");
                     trace!("attempting to set device to blocking mode");
@@ -450,14 +450,14 @@ impl HeadsetInfo {
                             trace!("stopping buffer queue flush");
                             break
                         },
-                        Err(error) => { 
+                        Err(error) => {
                             warn!("error occurred while setting blocking mode: {}", error);
                             return Err(HeadsetError::HidApiError { msg: error.to_string() })
-                        }   
-                        
+                        }
+
                     }
                 },
-                Ok(bytes) => { 
+                Ok(bytes) => {
                     trace!(buffer = ?buf, bytes_read = bytes);
                 },
                 Err(error) => return Err(HeadsetError::HidApiError { msg: error.to_string() })
@@ -480,7 +480,7 @@ impl HeadsetInfo {
         if let Some(value) = value {
             buf[DEFAULT_RESP_POS] = value;
         }
-        
+
         trace!(buffer = ?buf, "sending output report to device");
         match self.handle.send_output_report(&buf) {
             Ok(()) => {
@@ -519,7 +519,7 @@ impl HeadsetInfo {
             }
         }
     }
-    
+
     #[instrument(level = "debug", skip_all)]
     pub fn about_device(&mut self) -> Result<(), HeadsetError> {
         debug!("grabbing device information");
@@ -605,7 +605,7 @@ impl HeadsetInfo {
                         gui_info: Arc<Mutex<GuiDeviceInfo>>,
                         hardware_tx: Sender<ThreadMessage>,
                         hardware_rx: Receiver<ThreadMessage>,
-                        ) -> Result<(), HeadsetError> 
+                        ) -> Result<(), HeadsetError>
     {
         trace!("attempting to send initial device information to ui thread");
 
@@ -627,7 +627,7 @@ impl HeadsetInfo {
                     },
                     _ => ()
                 },
-                
+
                 Err(_) => ()
             }
         }
@@ -662,7 +662,6 @@ impl HeadsetInfo {
 
         self.send_initialized_data(gui_info.clone())?;
 
-        self.cache_and_update(gui_info.clone(), hardware_tx.clone(), hardware_rx.clone())?;
         context.request_repaint();
 
         info!("starting background listener");
@@ -686,7 +685,7 @@ impl HeadsetInfo {
                             Response::NoiseGateStatus(_) => { try_update_field!(self, noisegate_status, gui_info, resp); },
                             Response::MicrophoneStatus(_) => { try_update_field!(self, microphone_status, gui_info, resp); }
                         }
-                        
+
                     }
                     context.request_repaint();
                     buf = [0u8; 20];

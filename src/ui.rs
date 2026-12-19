@@ -205,7 +205,7 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
 impl Gui {
     #[instrument(level = "debug", skip_all)]
     fn new(cc: &eframe::CreationContext<'_>, gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> Self {
-        let mut device: Arc<Mutex<GuiDeviceInfo>> = Arc::new(Mutex::new(GuiDeviceInfo::default()));
+        let device: Arc<Mutex<GuiDeviceInfo>> = Arc::new(Mutex::new(GuiDeviceInfo::default()));
         let mut state: State = State::default();
         let mut cached_state: GuiDeviceInfo = GuiDeviceInfo::default();
 

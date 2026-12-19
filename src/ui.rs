@@ -300,43 +300,46 @@ impl eframe::App for Gui {
    
                 }
 
-                egui::CollapsingHeader::new(new_text("connection information", 20.0))
-                .default_open(false)
-                .show(ui, |ui| {
-                    egui::Grid::new("connection_info_grid").show(ui, |ui| {
-                        ui.label("product string:");
-                        ui.label(self.cached.connection_info.as_ref().unwrap().product_string.clone());
-                        ui.end_row();
+                if self.state.is_synced == true {
+                    egui::CollapsingHeader::new(new_text("connection information", 20.0))
+                    .default_open(false)
+                    .show(ui, |ui| {
+                        egui::Grid::new("connection_info_grid").show(ui, |ui| {
+                            ui.label("product string:");
+                            ui.label(self.cached.connection_info.as_ref().unwrap().product_string.clone());
+                            ui.end_row();
 
-                        ui.label("vendor id:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().vendor_id));
-                        ui.end_row();
+                            ui.label("vendor id:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().vendor_id));
+                            ui.end_row();
 
-                        ui.label("product id:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().product_id));
-                        ui.end_row();
+                            ui.label("product id:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().product_id));
+                            ui.end_row();
 
-                        ui.label("usage:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().usage));
-                        ui.end_row();
+                            ui.label("usage:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().usage));
+                            ui.end_row();
 
-                        ui.label("usage page:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().usage_page));
-                        ui.end_row();
+                            ui.label("usage page:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().usage_page));
+                            ui.end_row();
 
-                        ui.label("bus type:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().bus_type));
-                        ui.end_row();
+                            ui.label("bus type:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().bus_type));
+                            ui.end_row();
 
-                        ui.label("interface number:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().interface_number));
-                        ui.end_row();
+                            ui.label("interface number:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().interface_number));
+                            ui.end_row();
 
-                        ui.label("path:");
-                        ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().path));
-                        ui.end_row();
+                            ui.label("path:");
+                            ui.label(format!("{}", self.cached.connection_info.as_ref().unwrap().path));
+                            ui.end_row();
+                        });
                     });
-                });
+                }
+                
 
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
                     ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");

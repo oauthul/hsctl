@@ -202,15 +202,15 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
     Ok(())
 }
 
-fn send_synchonized_struct(device: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), String> {
-        if let Some(ref sender) = self.channels.sender {
-            match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
-                Ok(_) => Ok(()),
-                Err(err) => Err(format!("{:?}", err.into_inner()))
-            }
-        } else {
-            Err("failed to send data!".to_string())
+fn send_synchonized_struct(device: Arc<Mutex<GuiDeviceInfo>>, gui_tx: Sender<ThreadMessage>) -> Result<(), String> {
+    if let Some(ref sender) = gui_tx {
+        match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
+            Ok(_) => Ok(()),
+            Err(err) => Err(format!("{:?}", err.into_inner()))
         }
+    } else {
+        Err("failed to send data!".to_string())
+    }
 }  
 
 impl Gui {
@@ -225,7 +225,7 @@ impl Gui {
             trace!("sent context handle to worker thread")
         }
 
-        if let Ok(_) = send_synchonized_struct(device) {
+        if let Ok(_) = send_synchonized_struct(device, gui_tx.clone()) {
             trace!("sent gui struct to worker thread")
         }
 

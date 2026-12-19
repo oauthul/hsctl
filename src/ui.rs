@@ -233,7 +233,7 @@ impl Gui {
 
 impl eframe::App for Gui {
     #[instrument(level = "debug", skip_all)]
-    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         if let Ok(snapshot) = self.device.try_lock() {
             self.cached = snapshot.clone();
         }

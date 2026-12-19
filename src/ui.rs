@@ -229,6 +229,9 @@ impl Gui {
         }
     }
 
+    fn send_synchonized_struct(&self, device: Arc<Mutex<GuiDeviceInfo>>) -> () {
+        
+    }    
 }
 
 impl eframe::App for Gui {
@@ -286,7 +289,7 @@ impl eframe::App for Gui {
 
                     ui.add_space(10.0);
                     
-                    egui::CollapsingHeader::new(new_text("device information", 20.0))
+                     egui::CollapsingHeader::new(new_text("device information", 20.0))
                     .default_open(true)
                     .show(ui, |ui| {
                         ui.label(format_resp(self.cached.battery_level, 16.0));

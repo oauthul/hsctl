@@ -202,7 +202,7 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
     Ok(())
 }
 
-fn send_synchonized_struct(device: Arc<Mutex<GuiDeviceInfo>>, gui_tx: Sender<ThreadMessage>) -> Result<(), String> {
+fn send_synchonized_struct(device: &Arc<Mutex<GuiDeviceInfo>>, gui_tx: Sender<ThreadMessage>) -> Result<(), String> {
     match gui_tx.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
             Ok(_) => Ok(()),
             Err(err) => Err(format!("{:?}", err.into_inner()))
@@ -221,7 +221,7 @@ impl Gui {
             trace!("sent context handle to worker thread")
         }
 
-        if let Ok(_) = send_synchonized_struct(device, gui_tx.clone()) {
+        if let Ok(_) = send_synchonized_struct(&device, gui_tx.clone()) {
             trace!("sent gui struct to worker thread")
         }
 

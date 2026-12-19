@@ -202,6 +202,17 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
     Ok(())
 }
 
+fn send_synchonized_struct(&self, device: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), String> {
+        if let Some(ref sender) = self.channels.sender {
+            match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
+                Ok(_) => Ok(()),
+                Err(err) => Err(format!("{:?}", err.into_inner()))
+            }
+        } else {
+            Err("failed to send data!".to_string())
+        }
+}  
+
 impl Gui {
     #[instrument(level = "debug", skip_all)]
     fn new(cc: &eframe::CreationContext<'_>, gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> Self {
@@ -232,17 +243,7 @@ impl Gui {
             cached: cached_state
         }
     }
-
-    fn send_synchonized_struct(&self, device: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), String> {
-        if let Some(ref sender) = self.channels.sender {
-            match sender.send(ThreadMessage::GuiDeviceStruct(device.clone())) {
-                Ok(_) => Ok(()),
-                Err(err) => Err(format!("{:?}", err.into_inner()))
-            }
-        } else {
-            Err("failed to send data!".to_string())
-        }
-    }    
+  
 }
 
 impl eframe::App for Gui {

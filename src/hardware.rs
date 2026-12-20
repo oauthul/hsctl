@@ -35,20 +35,6 @@ macro_rules! execute {
     }
 }
 
-macro_rules! send_to_gui {
-    ($self:ident, $field:ident, $sender:ident) => {
-        if let Some(resp) = $self.$field {
-            match $sender.send(ThreadMessage::HeadsetResponse(resp)) {
-                Ok(_) => trace!("sending {:?} to ui thread", resp),
-                Err(error) => {
-                    warn!("failed to send data to ui! {}", error);
-                    return Err(HeadsetError::SendToGuiFail { attempted_data: resp })
-                }
-            }
-        }
-    }
-}
-
 macro_rules! try_update_field {
     ($self:ident, $field:ident, $struct:ident, $resp:ident) => {
         trace!("updating ui field, previous state: {:?}, new state: {:?}", $self.$field, $resp);

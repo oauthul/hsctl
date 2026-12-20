@@ -622,8 +622,8 @@ impl HeadsetInfo {
         }
     }
 
-    pub fn match_set(&mut self, command: Commands, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
-        let resp = self.query(command, None)?;
+    pub fn match_set(&mut self, command: Commands, param: Option<u8>, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
+        let resp = self.query(command, param)?;
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
             Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); Ok(())},

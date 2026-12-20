@@ -607,7 +607,7 @@ impl HeadsetInfo {
         }
     }
 
-    pub fn match_request(&mut self, command: Commands, gui_info: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
+    pub fn match_request(&mut self, command: Commands, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         let resp = self.query(command, None)?;
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
@@ -667,7 +667,7 @@ impl HeadsetInfo {
             match hardware_rx.try_recv() {
                 Ok(ui_command) => match ui_command {
                     ThreadMessage::Request(command) => {
-                        self.match_request(command, gui_info)?;
+                        self.match_request(command, &gui_info)?;
                     },
                     _ => (),
                 },

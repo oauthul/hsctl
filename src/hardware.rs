@@ -545,7 +545,7 @@ impl HeadsetInfo {
     }
 
     #[instrument(level = "debug", skip_all)]
-    pub fn send_initialized_data(&mut self, gui_info: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
+    pub fn send_initialized_data(&mut self, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         try_update_field!(self, battery_level, gui_info);
         try_update_field!(self, charging_status, gui_info);
         try_update_field!(self, headset_status, gui_info);
@@ -629,7 +629,7 @@ impl HeadsetInfo {
         let context: Context = self.get_context_handle(hardware_rx.clone())?;
         let gui_info: Arc<Mutex<GuiDeviceInfo>> = self.get_shared_instance(hardware_rx.clone());
 
-        self.send_initialized_data(gui_info.clone())?;
+        self.send_initialized_data(&gui_info)?;
 
         context.request_repaint();
 

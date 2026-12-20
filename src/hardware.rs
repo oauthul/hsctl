@@ -609,6 +609,9 @@ impl HeadsetInfo {
 
     pub fn match_request(&mut self, command: Commands, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         let resp = self.query(command, None)?;
+        
+        trace!("trying to identify command and update field for ui");
+        
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
             Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); Ok(())},
@@ -624,6 +627,9 @@ impl HeadsetInfo {
 
     pub fn match_set(&mut self, command: Commands, param: Option<u8>, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         let resp = self.query(command, param)?;
+        
+        trace!("trying to identify command and update field for ui");
+        
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
             Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); Ok(())},
@@ -682,9 +688,11 @@ impl HeadsetInfo {
             match hardware_rx.try_recv() {
                 Ok(ui_command) => match ui_command {
                     ThreadMessage::Request(command) => {
+                        trace!("got a request command for {:?} from gui thread", command);
                         self.match_request(command, &gui_info)?;
                     },
                     ThreadMessage::Set { command, param } => {
+                        trace!("got a set command for {:?}, with param {:?} from gui thread", command, param);
                         self.match_set(command, param, &gui_info)?;
                     }
                     _ => (),

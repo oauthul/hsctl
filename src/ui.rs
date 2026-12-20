@@ -1,7 +1,7 @@
 use std::fmt;
 use eframe::{egui, UserEvent, egui::Context, egui::WidgetText};
 use tracing::{warn, trace, instrument};
-use crate::{ThreadMessage, hardware::Response, hardware::ConnectionInfo, Arc, Mutex};
+use crate::{Arc, Mutex, ThreadMessage, hardware::{self, ConnectionInfo, Response}};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -323,7 +323,9 @@ impl eframe::App for Gui {
                 });
 
                 if ui.add(egui::Button::new("Refresh Battery Level")).clicked() {
-                    
+                    if let Some(ref sender) = self.channels.sender {
+                        sender.send(ThreadMessage::Request(hardware::Commands::GetBatteryLevel)).unwrap();
+                    }
                 }
 
             });

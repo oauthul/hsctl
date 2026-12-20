@@ -25,7 +25,6 @@ pub fn sleep_sec(sec: u64) {
 enum ThreadMessage {
     HeadsetResponse(hardware::Response),
     Request(hardware::Commands),
-    Ready,
     Set { command: hardware::Commands, param: Option<u8> },
     Context(Context),
     GuiDeviceStruct(Arc<Mutex<GuiDeviceInfo>>)

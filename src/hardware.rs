@@ -610,7 +610,7 @@ impl HeadsetInfo {
     pub fn match_request(&mut self, command: Commands) -> Result<(), HeadsetError> {
         let resp = self.query(command, None)?;
         match resp {
-            Response::Unset => (),
+            Response::Unset => Err(HeadsetError::InvalidCommand),
             Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); },
             Response::ChargingStatus(_) => { try_update_field!(self, charging_status, gui_info, resp); },
             Response::IsActive(_) => { try_update_field!(self, headset_status, gui_info, resp); },

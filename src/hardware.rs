@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use hidapi::{HidApi, HidDevice};
 use clap::{Subcommand};
 use crossbeam_channel::{Sender, Receiver};
+use crate::hardware;
 use crate::{ThreadMessage, sleep_ms, sleep_sec, ui::GuiDeviceInfo, Arc, Mutex, sleep};
 
 pub const USAGE_PAGE: u16 = 0xFF90;
@@ -662,6 +663,11 @@ impl HeadsetInfo {
                 }
             }
 
+            match hardware_rx.try_recv() {
+                Ok(ui_command) => match ui_command {
+                    
+                }
+            }
             // let temp_struct = &self;
 
             // if let Some(charging) = temp_struct.charging_status {

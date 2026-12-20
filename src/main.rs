@@ -23,7 +23,6 @@ pub fn sleep_sec(sec: u64) {
 
 #[derive(Debug)]
 enum ThreadMessage {
-    HeadsetResponse(hardware::Response),
     Request(hardware::Commands),
     Set { command: hardware::Commands, param: Option<u8> },
     Context(Context),

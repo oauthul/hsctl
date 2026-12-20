@@ -607,7 +607,7 @@ impl HeadsetInfo {
         }
     }
 
-    pub fn match_request(&mut self, command: Commands) -> Result<(), HeadsetError> {
+    pub fn match_request(&mut self, command: Commands, gui_info: Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         let resp = self.query(command, None)?;
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),

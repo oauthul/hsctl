@@ -665,8 +665,12 @@ impl HeadsetInfo {
 
             match hardware_rx.try_recv() {
                 Ok(ui_command) => match ui_command {
-                    
-                }
+                    ThreadMessage::Request(command) => {
+                        self.query(command, None)?;
+                    },
+                    _ => (),
+                },
+                Err(_) => ()
             }
             // let temp_struct = &self;
 

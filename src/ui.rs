@@ -190,11 +190,7 @@ impl Gui {
         if let Ok(_) = send_synchonized_struct(&device, gui_tx.clone()) {
             trace!("sent gui struct to worker thread")
         }
-
-        // if let Ok(_) = get_info_and_sync(device.clone(), gui_tx.clone(), gui_rx.clone(), &mut cached_state, &mut state) {
-        //     trace!("got device information and synchronized ui and worker threads")
-        // }
-
+        
         Self {
             channels: ThreadChannel {
                 sender: Some(gui_tx),

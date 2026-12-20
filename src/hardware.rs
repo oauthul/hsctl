@@ -652,7 +652,18 @@ impl HeadsetInfo {
             match hardware_rx.try_recv() {
                 Ok(ui_command) => match ui_command {
                     ThreadMessage::Request(command) => {
-                        self.query(command, None)?;
+                        let resp = self.query(command, None)?;
+                        match resp {
+                            Response::Unset => (),
+                            Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); },
+                            Response::ChargingStatus(_) => { try_update_field!(self, charging_status, gui_info, resp); },
+                            Response::IsActive(_) => { try_update_field!(self, headset_status, gui_info, resp); },
+                            Response::AutoShutdownTime(_) => { try_update_field!(self, shutdown_time, gui_info, resp); },
+                            Response::SidetoneStatus(_) => { try_update_field!(self, sidetone_status, gui_info, resp); },
+                            Response::SidetoneVolume(_) => { try_update_field!(self, sidetone_volume, gui_info, resp); },
+                            Response::NoiseGateStatus(_) => { try_update_field!(self, noisegate_status, gui_info, resp); },
+                            Response::MicrophoneStatus(_) => { try_update_field!(self, microphone_status, gui_info, resp); }
+                        }
                     },
                     _ => (),
                 },

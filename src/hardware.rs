@@ -611,14 +611,14 @@ impl HeadsetInfo {
         let resp = self.query(command, None)?;
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
-            Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); },
-            Response::ChargingStatus(_) => { try_update_field!(self, charging_status, gui_info, resp); },
-            Response::IsActive(_) => { try_update_field!(self, headset_status, gui_info, resp); },
-            Response::AutoShutdownTime(_) => { try_update_field!(self, shutdown_time, gui_info, resp); },
-            Response::SidetoneStatus(_) => { try_update_field!(self, sidetone_status, gui_info, resp); },
-            Response::SidetoneVolume(_) => { try_update_field!(self, sidetone_volume, gui_info, resp); },
-            Response::NoiseGateStatus(_) => { try_update_field!(self, noisegate_status, gui_info, resp); },
-            Response::MicrophoneStatus(_) => { try_update_field!(self, microphone_status, gui_info, resp); }
+            Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); Ok(())},
+            Response::ChargingStatus(_) => { try_update_field!(self, charging_status, gui_info, resp); Ok(())},
+            Response::IsActive(_) => { try_update_field!(self, headset_status, gui_info, resp); Ok(())},
+            Response::AutoShutdownTime(_) => { try_update_field!(self, shutdown_time, gui_info, resp); Ok(())},
+            Response::SidetoneStatus(_) => { try_update_field!(self, sidetone_status, gui_info, resp); Ok(())},
+            Response::SidetoneVolume(_) => { try_update_field!(self, sidetone_volume, gui_info, resp); Ok(())},
+            Response::NoiseGateStatus(_) => { try_update_field!(self, noisegate_status, gui_info, resp); Ok(())},
+            Response::MicrophoneStatus(_) => { try_update_field!(self, microphone_status, gui_info, resp); Ok(())}
         }
     }
 

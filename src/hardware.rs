@@ -667,7 +667,7 @@ impl HeadsetInfo {
             match hardware_rx.try_recv() {
                 Ok(ui_command) => match ui_command {
                     ThreadMessage::Request(command) => {
-                        
+                        self.match_request(command, gui_info)?;
                     },
                     _ => (),
                 },

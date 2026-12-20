@@ -1,7 +1,7 @@
-use std::fmt;
+use std::{fmt, thread};
 use eframe::{egui, UserEvent, egui::Context, egui::WidgetText};
 use tracing::{warn, trace, instrument};
-use crate::{Arc, Mutex, ThreadMessage, hardware::{self, Commands::GetBatteryLevel, ConnectionInfo, Response}};
+use crate::{Arc, Mutex, ThreadMessage, hardware::{self, Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response}};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -321,7 +321,10 @@ impl eframe::App for Gui {
                 ui.add(egui::DragValue::new(&mut self.state.refresh_timeout).speed(0.1).range(5..=60));
                 if ui.add(egui::Button::new("Test Battery level")).clicked() {
                     if let Some(ref sender) = self.channels.sender {
-                        sender.send(ThreadMessage::Request(GetBatteryLevel)).unwrap();
+                        let sender_cloned = sender.clone();
+                        thread::spawn(move || {
+                            sender_cloned.send(ThreadMessage::Set { command: SetAutoShutdownTime, param: Some(10) }).unwrap();
+                        }).join();
                     }
                 }
                 

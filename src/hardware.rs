@@ -194,7 +194,6 @@ impl Commands {
 #[derive(Debug, PartialEq)]
 pub enum HeadsetError {
     Disconnected,
-    SendToGuiFail { attempted_data: Response },
     WriteError,
     ReadError { read: u8 },
     HidApiError { msg: String },
@@ -214,7 +213,6 @@ pub enum GuiError {
 impl fmt::Display for HeadsetError {
     fn fmt(&self, formatting: &mut fmt::Formatter) -> fmt::Result {
         match self {
-            Self::SendToGuiFail { attempted_data } => write!(formatting, "failed to send data to ui thread!"),
             Self::Disconnected => write!(formatting, "device disconnected!"),
             Self::WriteError => write!(formatting, "failed to write to device!"),
             Self::ReadError { read } => write!(formatting, "failed to read data! expected: {}, got: {}", READ_SUCCESS, read),

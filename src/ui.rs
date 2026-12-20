@@ -318,19 +318,6 @@ impl eframe::App for Gui {
                     });
                 }
 
-                ui.add(egui::DragValue::new(&mut self.state.refresh_timeout).speed(0.1).range(5..=60));
-                if ui.add(egui::Button::new("Test Battery level")).clicked() {
-                    if let Some(ref sender) = self.channels.sender {
-                        let sender_cloned = sender.clone();
-                        let timeout = Duration::from_secs(self.state.refresh_timeout);
-                        thread::spawn(move || {
-                            thread::sleep(timeout);
-                            sender_cloned.send(ThreadMessage::Set { command: SetAutoShutdownTime, param: Some(10) }).unwrap();
-                        }).join();
-                    }
-                }
-                
-
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
                     ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
                     ui.label(new_text(&format!("detected system: {}", EguiOsType(ui.ctx().os())), 12.0).weak());

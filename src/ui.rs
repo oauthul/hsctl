@@ -1,7 +1,7 @@
-use std::{fmt, thread, time::Duration};
+use std::{char::DecodeUtf16Error, fmt, thread, time::Duration};
 use eframe::{egui, UserEvent, egui::Context, egui::WidgetText};
 use tracing::{warn, trace, instrument};
-use crate::{Arc, Mutex, ThreadMessage, hardware::{self, Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response}};
+use crate::{Arc, Mutex, ThreadMessage, hardware::{self, Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response}, sleep_sec};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -317,6 +317,17 @@ impl eframe::App for Gui {
                         });
                     });
                 }
+
+                // if self.cached.charging_status == Response::ChargingStatus(true) {
+                //     if let Some(ref sender) = self.channels.sender {
+                //         let sender_clone = sender.clone();
+                //         let timeout = Duration::from_secs(self.state.refresh_timeout);
+                //         thread::spawn(move || {
+                //             sender_clone.send(ThreadMessage::Request(GetBatteryLevel)).unwrap();
+                //             thread::sleep(timeout);
+                //         });
+                //     }
+                // }
 
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
                     ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");

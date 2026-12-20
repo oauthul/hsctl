@@ -669,6 +669,9 @@ impl HeadsetInfo {
                     ThreadMessage::Request(command) => {
                         self.match_request(command, &gui_info)?;
                     },
+                    ThreadMessage::Set { command, param } => {
+                        
+                    }
                     _ => (),
                 },
                 Err(_) => ()

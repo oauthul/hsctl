@@ -1,7 +1,7 @@
-use std::{char::DecodeUtf16Error, fmt, thread, time::Duration};
-use eframe::{egui, UserEvent, egui::Context, egui::WidgetText};
+use std::fmt;
+use eframe::{egui, UserEvent, egui::Context};
 use tracing::{warn, trace, instrument};
-use crate::{Arc, Mutex, ThreadMessage, hardware::{self, Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response}, sleep_sec};
+use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response}};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 

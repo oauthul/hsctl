@@ -1,15 +1,11 @@
 use std::fmt;
-use std::thread;
 use eframe::egui::Context;
 use tracing::{info, debug, warn, trace, instrument};
-use std::thread::spawn;
-use std::time::Duration;
 use std::collections::HashMap;
 use hidapi::{HidApi, HidDevice};
 use clap::{Subcommand};
-use crossbeam_channel::{Sender, Receiver};
-use crate::hardware;
-use crate::{ThreadMessage, sleep_ms, sleep_sec, ui::GuiDeviceInfo, Arc, Mutex, sleep};
+use crossbeam_channel::{Receiver};
+use crate::{ThreadMessage, sleep_ms, ui::GuiDeviceInfo, Arc, Mutex};
 
 pub const USAGE_PAGE: u16 = 0xFF90;
 pub const VENDOR_ID: u16 = 0x03F0;

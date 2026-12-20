@@ -321,6 +321,11 @@ impl eframe::App for Gui {
                     ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
                     ui.label(new_text(&format!("detected system: {}", EguiOsType(ui.ctx().os())), 12.0).weak());
                 });
+
+                if ui.add(egui::Button::new("Refresh Battery Level")).clicked() {
+                    
+                }
+
             });
         });
     }

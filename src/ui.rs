@@ -79,14 +79,16 @@ impl Default for GuiDeviceInfo {
 
 pub struct State {
     is_synced: bool,
-    debug_mode: bool
+    debug_mode: bool,
+    refresh_timeout: u8
 }
 
 impl Default for State {
     fn default() -> Self {
         Self {
             is_synced: false,
-            debug_mode: false
+            debug_mode: false,
+            refresh_timeout: 5
         }
     }
 }
@@ -315,6 +317,11 @@ impl eframe::App for Gui {
                         });
                     });
                 }
+
+
+                // if ui.add(egui::Button::new("Test Battery level")).clicked() {
+                    
+                // }
                 
 
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {

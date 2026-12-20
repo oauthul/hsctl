@@ -202,7 +202,8 @@ pub enum HeadsetError {
     FlushError,
     ParseError { msg: String },
     GetContextError,
-    GuiError
+    GuiError,
+    InvalidCommand
 }
 
 #[derive(Debug, PartialEq)]
@@ -222,7 +223,8 @@ impl fmt::Display for HeadsetError {
             Self::FlushError => write!(formatting, "failed to flush queue!"),
             Self::ParseError { msg } => write!(formatting, "failed to parse buffer! msg: {}", msg),
             Self::GetContextError => write!(formatting, "failed to get context handle from ui!"),
-            Self::GuiError => write!(formatting, "something happened when interacting with the ui!")
+            Self::GuiError => write!(formatting, "something happened when interacting with the ui!"),
+            Self::InvalidCommand => write!(formatting, "got an invalid command!")
         }
     }
 }
@@ -611,7 +613,7 @@ impl HeadsetInfo {
         let resp = self.query(command, None)?;
         match resp {
             Response::Unset => (),
-            Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp);},
+            Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); },
             Response::ChargingStatus(_) => { try_update_field!(self, charging_status, gui_info, resp); },
             Response::IsActive(_) => { try_update_field!(self, headset_status, gui_info, resp); },
             Response::AutoShutdownTime(_) => { try_update_field!(self, shutdown_time, gui_info, resp); },

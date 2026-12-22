@@ -703,7 +703,7 @@ impl HeadsetInfo {
                 Err(_) => ()
             }
 
-            if last_battery_check.elapsed() >= Duration::from_secs(refresh_timeout) {
+            if last_battery_check.elapsed() >= Duration::from_secs(refresh_timeout) && self.charging_status == Some(Response::ChargingStatus(true)) {
                 last_battery_check = Instant::now();
                 self.match_request(GetBatteryLevel, &gui_info)?;
             }

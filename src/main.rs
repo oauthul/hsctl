@@ -26,7 +26,8 @@ enum ThreadMessage {
     Request(hardware::Commands),
     Set { command: hardware::Commands, param: Option<u8> },
     Context(Context),
-    GuiDeviceStruct(Arc<Mutex<GuiDeviceInfo>>)
+    GuiDeviceStruct(Arc<Mutex<GuiDeviceInfo>>),
+    RefreshTimeout(u64)
 }
 
 

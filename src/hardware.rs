@@ -1,11 +1,11 @@
-use std::fmt;
+use std::{fmt, time::{Duration, Instant}};
 use eframe::egui::Context;
 use tracing::{info, debug, warn, trace, instrument};
 use std::collections::HashMap;
 use hidapi::{HidApi, HidDevice};
 use clap::{Subcommand};
 use crossbeam_channel::{Receiver};
-use crate::{ThreadMessage, sleep_ms, ui::GuiDeviceInfo, Arc, Mutex};
+use crate::{Arc, Mutex, ThreadMessage, hardware::Commands::GetBatteryLevel, sleep_ms, ui::GuiDeviceInfo};
 
 pub const USAGE_PAGE: u16 = 0xFF90;
 pub const VENDOR_ID: u16 = 0x03F0;
@@ -651,6 +651,8 @@ impl HeadsetInfo {
         context.request_repaint();
 
         info!("starting background listener");
+        let mut last_battery_check = Instant::now();
+        let mut refresh_timeout: u64 = 5;
 
         loop {
             match self.handle.read_timeout(&mut buf, 20) {

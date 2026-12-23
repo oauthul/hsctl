@@ -42,6 +42,8 @@ macro_rules! try_update_field {
             } else {
                 return Err(HeadsetError::GuiError)
             }
+        } else {
+            trace!("field is already up to date! previous state: {:?}, new state: {:?}", $self.$field, $resp);
         }
     };
 

@@ -706,9 +706,11 @@ impl HeadsetInfo {
                             }
                             should_poll = poll;
                         }
-                        trace!("got a command to change refresh timeout from {} to {} from gui thread", refresh_timeout, timeout);
-                        refresh_timeout = timeout;
-                        trace!("updated timeout to {}", refresh_timeout);
+                        if refresh_timeout != timeout {
+                            trace!("got a command to change refresh timeout from {} to {} from gui thread", refresh_timeout, timeout);
+                            refresh_timeout = timeout;
+                            trace!("updated timeout to {}", refresh_timeout);
+                        }
                     }
                     _ => (),
                 },

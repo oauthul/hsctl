@@ -658,7 +658,7 @@ impl HeadsetInfo {
         let mut refresh_timeout: u64 = 5;
         let mut should_poll: bool = false;
 
-        trace!("auto-refresh state: {}, auto-refresh timeout: {}", should_poll, refresh_timeout);
+        trace!("auto-refresh state: {}, auto-refresh timeout: {} secs", should_poll, refresh_timeout);
         info!("starting background listener");
 
         loop {

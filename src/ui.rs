@@ -88,7 +88,7 @@ impl Default for State {
         Self {
             is_synced: false,
             debug_mode: false,
-            refresh_timeout: 5
+            refresh_sec: 5
         }
     }
 }

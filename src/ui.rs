@@ -318,6 +318,10 @@ impl eframe::App for Gui {
                     });
                 }
 
+                if self.cached.charging_status == Response::ChargingStatus(true) {
+                    
+                }
+
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
                     ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");
                     ui.label(new_text(&format!("detected system: {}", EguiOsType(ui.ctx().os())), 12.0).weak());

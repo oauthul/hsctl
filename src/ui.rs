@@ -271,24 +271,26 @@ impl eframe::App for Gui {
                     if self.cached.charging_status == Response::ChargingStatus(true) {
                         ui.checkbox(&mut self.state.should_poll, "auto-refresh the device?");
 
-                        ui.label(new_text("battery is being auto-refreshed!", 15.0));
-                        ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
-                            ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1).range(0..=59));
-                            ui.label(new_text("min", 15.0));
-                            ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1).range(0..=59));
-                            ui.label(new_text("sec", 15.0));
-                        });
+                        if self.state.should_poll {
+                            ui.label(new_text("battery is being auto-refreshed!", 15.0));
+                            ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
+                                ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1).range(0..=59));
+                                ui.label(new_text("min", 15.0));
+                                ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1).range(0..=59));
+                                ui.label(new_text("sec", 15.0));
+                            });
 
-                        if ui.add(egui::Button::new("update the refresh interval")).clicked() {
-                            let min = self.state.refresh_min * 60;
-                            let secs = self.state.refresh_sec;
-                            let total_secs = min + secs;
-                            trace!("updating battery auto-refresh interval to: {} secs ({} min(s) and {} sec(s))", total_secs, 
-                                                                                                self.state.refresh_min,
-                                                                                                self.state.refresh_sec);
-                            
-                            if let Some(ref sender) = self.channels.sender {
-                                sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
+                            if ui.add(egui::Button::new("update the refresh interval")).clicked() {
+                                let min = self.state.refresh_min * 60;
+                                let secs = self.state.refresh_sec;
+                                let total_secs = min + secs;
+                                trace!("updating battery auto-refresh interval to: {} secs ({} min(s) and {} sec(s))", total_secs, 
+                                                                                                    self.state.refresh_min,
+                                                                                                    self.state.refresh_sec);
+                                
+                                if let Some(ref sender) = self.channels.sender {
+                                    sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
+                                }
                             }
                         }
                     }

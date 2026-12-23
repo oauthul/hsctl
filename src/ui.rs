@@ -284,7 +284,7 @@ impl eframe::App for Gui {
                                                                                                 self.state.refresh_sec);
                             
                             if let Some(ref sender) = self.channels.sender {
-                                sender.send(ThreadMessage::RefreshTimeout(total_secs)).unwrap();
+                                sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
                             }
                         }
                     }

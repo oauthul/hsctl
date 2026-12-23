@@ -1,5 +1,5 @@
 use std::fmt;
-use eframe::{egui, UserEvent, egui::Context};
+use eframe::{UserEvent, egui::{self, Context}, wgpu::naga::back::spv::Capability::FPGAKernelAttributesINTEL};
 use tracing::{warn, trace, instrument};
 use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response}};
 use crossbeam_channel::{Sender, Receiver};
@@ -274,6 +274,10 @@ impl eframe::App for Gui {
                         if checkbox.clicked()  && self.state.should_poll {
                             if let Some(ref sender) = self.channels.sender {
                                 sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: self.state.refresh_sec }).unwrap();
+                            }
+                        } else if checkbox.clicked() && !self.state.should_poll {
+                            if let Some(ref sender) = self.channels.sender {
+                                sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: self.state.refresh_sec }).unwrap();
                             }
                         }
 

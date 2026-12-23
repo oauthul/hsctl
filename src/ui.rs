@@ -276,11 +276,11 @@ impl eframe::App for Gui {
                         
                         if checkbox.clicked()  && self.state.should_poll {
                             if let Some(ref sender) = self.channels.sender {
-                                sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: self.state.refresh_sec }).unwrap();
+                                sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
                             }
                         } else if checkbox.clicked() && !self.state.should_poll {
                             if let Some(ref sender) = self.channels.sender {
-                                sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: self.state.refresh_sec }).unwrap();
+                                sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: total_secs }).unwrap();
                             }
                         }
 

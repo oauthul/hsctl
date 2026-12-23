@@ -609,9 +609,9 @@ impl HeadsetInfo {
 
     pub fn match_request(&mut self, command: Commands, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         let resp = self.query(command, None)?;
-        
+
         trace!("trying to identify command and update field for ui");
-        
+
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
             Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); Ok(())},
@@ -627,9 +627,9 @@ impl HeadsetInfo {
 
     pub fn match_set(&mut self, command: Commands, param: Option<u8>, gui_info: &Arc<Mutex<GuiDeviceInfo>>) -> Result<(), HeadsetError> {
         let resp = self.query(command, param)?;
-        
+
         trace!("trying to identify command and update field for ui");
-        
+
         match resp {
             Response::Unset => Err(HeadsetError::InvalidCommand),
             Response::BatteryLevel(_) => { try_update_field!(self, battery_level, gui_info, resp); Ok(())},
@@ -699,7 +699,9 @@ impl HeadsetInfo {
                         self.match_set(command, param, &gui_info)?;
                     },
                     ThreadMessage::RefreshTimeout { poll, timeout } => {
-                        should_poll = poll;
+                        if should_poll != poll {
+                            should_poll = poll;
+                        }
                         trace!("got a command to change refresh timeout from {} to {} from gui thread", refresh_timeout, timeout);
                         refresh_timeout = timeout;
                         trace!("updated timeout to {}", refresh_timeout);
@@ -709,7 +711,7 @@ impl HeadsetInfo {
                 Err(_) => ()
             }
 
-            if current_time.elapsed() >= Duration::from_secs(refresh_timeout) && 
+            if current_time.elapsed() >= Duration::from_secs(refresh_timeout) &&
             self.charging_status == Some(Response::ChargingStatus(true)) &&
             should_poll == true {
                 current_time = Instant::now();

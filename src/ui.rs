@@ -269,7 +269,13 @@ impl eframe::App for Gui {
                     ui.add_space(10.0);
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
-                        ui.checkbox(&mut self.state.should_poll, "auto-refresh the device?");
+                        let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh the device?");
+                        
+                        if checkbox.clicked()  && self.state.should_poll {
+                            if let Some(ref sender) = self.channels.sender {
+                                sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: self.state.refresh_sec }).unwrap();
+                            }
+                        }
 
                         if self.state.should_poll {
                             ui.label(new_text("battery is being auto-refreshed!", 15.0));

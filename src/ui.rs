@@ -228,6 +228,15 @@ impl eframe::App for Gui {
                 ui.menu_button("Debug", |ui| {
                     ui.checkbox(&mut self.state.debug_mode, "Enable egui Debugging Window");
                 });
+
+                ui.menu_button("View", |ui| {
+                    if ui.button("Auto-Refresh Settings").clicked() {
+                        let context = ui.ctx();
+                        egui::Window::new("Auto-Refresh Settings").show(context, |ui| {
+                            ()
+                        });
+                    }
+                });
             });
         });
 

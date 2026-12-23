@@ -654,10 +654,12 @@ impl HeadsetInfo {
 
         context.request_repaint();
 
-        info!("starting background listener");
         let mut current_time = Instant::now();
         let mut refresh_timeout: u64 = 5;
         let mut should_poll: bool = false;
+
+        trace!("auto-refresh state: {}, auto-refresh timeout: {}", should_poll, refresh_timeout);
+        info!("starting background listener");
 
         loop {
             match self.handle.read_timeout(&mut buf, 20) {

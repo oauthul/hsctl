@@ -234,7 +234,42 @@ impl eframe::App for Gui {
                         let context = ui.ctx();
                         let mut open = true;
                         egui::Window::new("Auto-Refresh Settings").open(&mut open).show(context, |ui| {
-                            ()
+                            if self.cached.charging_status == Response::ChargingStatus(true) {
+                            let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");
+                            let min = self.state.refresh_min * 60;
+                            let secs = self.state.refresh_sec;
+                            let total_secs = min + secs;
+                            
+                            if checkbox.clicked()  && self.state.should_poll {
+                                if let Some(ref sender) = self.channels.sender {
+                                    sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
+                                }
+                            } else if checkbox.clicked() && !self.state.should_poll {
+                                if let Some(ref sender) = self.channels.sender {
+                                    sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: total_secs }).unwrap();
+                                }
+                            }
+
+                            if self.state.should_poll {
+                                ui.label(new_text("battery is being auto-refreshed!", 15.0));
+                                ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
+                                    ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1).range(0..=59));
+                                    ui.label(new_text("min", 15.0));
+                                    ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1).range(0..=59));
+                                    ui.label(new_text("sec", 15.0));
+                                });
+
+                                if ui.add(egui::Button::new("update the refresh interval")).clicked() {
+                                    trace!("updating battery auto-refresh interval to: {} secs ({} min(s) and {} sec(s))", total_secs, 
+                                                                                                        self.state.refresh_min,
+                                                                                                        self.state.refresh_sec);
+                                    
+                                    if let Some(ref sender) = self.channels.sender {
+                                        sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
+                                    }
+                                }
+                            }
+                        }
                         });
                     }
                 });
@@ -275,44 +310,6 @@ impl eframe::App for Gui {
                             .desired_height(22.0)
                             .show_percentage()
                             .text("battery level"));
-
-
-                    if self.cached.charging_status == Response::ChargingStatus(true) {
-                        let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");
-                        let min = self.state.refresh_min * 60;
-                        let secs = self.state.refresh_sec;
-                        let total_secs = min + secs;
-                        
-                        if checkbox.clicked()  && self.state.should_poll {
-                            if let Some(ref sender) = self.channels.sender {
-                                sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
-                            }
-                        } else if checkbox.clicked() && !self.state.should_poll {
-                            if let Some(ref sender) = self.channels.sender {
-                                sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: total_secs }).unwrap();
-                            }
-                        }
-
-                        if self.state.should_poll {
-                            ui.label(new_text("battery is being auto-refreshed!", 15.0));
-                            ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
-                                ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1).range(0..=59));
-                                ui.label(new_text("min", 15.0));
-                                ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1).range(0..=59));
-                                ui.label(new_text("sec", 15.0));
-                            });
-
-                            if ui.add(egui::Button::new("update the refresh interval")).clicked() {
-                                trace!("updating battery auto-refresh interval to: {} secs ({} min(s) and {} sec(s))", total_secs, 
-                                                                                                    self.state.refresh_min,
-                                                                                                    self.state.refresh_sec);
-                                
-                                if let Some(ref sender) = self.channels.sender {
-                                    sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
-                                }
-                            }
-                        }
-                    }
                     
                     ui.add_space(10.0);
 

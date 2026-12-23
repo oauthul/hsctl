@@ -90,7 +90,7 @@ impl Default for State {
         Self {
             is_synced: false,
             debug_mode: false,
-            should_poll: true,
+            should_poll: false,
             refresh_sec: 5,
             refresh_min: 0
         }

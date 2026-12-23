@@ -700,6 +700,10 @@ impl HeadsetInfo {
                     },
                     ThreadMessage::RefreshTimeout { poll, timeout } => {
                         if should_poll != poll {
+                            match poll {
+                                true => trace!("enabling auto-refresh"),
+                                false => trace!("disabling auto-refresh")
+                            }
                             should_poll = poll;
                         }
                         trace!("got a command to change refresh timeout from {} to {} from gui thread", refresh_timeout, timeout);

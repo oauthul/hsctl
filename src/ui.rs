@@ -269,7 +269,7 @@ impl eframe::App for Gui {
                     ui.add_space(10.0);
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
-                        let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh the device?");
+                        let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");
                         let min = self.state.refresh_min * 60;
                         let secs = self.state.refresh_sec;
                         let total_secs = min + secs;

@@ -274,6 +274,10 @@ impl eframe::App for Gui {
                             ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1).range(0..=59));
                             ui.label(new_text("sec", 15.0));
                         });
+
+                        if ui.add(egui::Button::new("update the refresh interval")).clicked() {
+                            
+                        }
                     }
                     
                     ui.add_space(10.0);

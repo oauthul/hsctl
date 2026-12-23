@@ -33,13 +33,15 @@ macro_rules! execute {
 
 macro_rules! try_update_field {
     ($self:ident, $field:ident, $struct:ident, $resp:ident) => {
-        trace!("updating ui field, previous state: {:?}, new state: {:?}", $self.$field, $resp);
-        if let Ok(mut locked_struct) = $struct.lock() {
-            $self.$field = Some($resp);
-            locked_struct.$field = $resp;
+        if $self.$field != Some($resp) {
+            trace!("updating ui field, previous state: {:?}, new state: {:?}", $self.$field, $resp);
+            if let Ok(mut locked_struct) = $struct.lock() {
+                $self.$field = Some($resp);
+                locked_struct.$field = $resp;
 
-        } else {
-            return Err(HeadsetError::GuiError)
+            } else {
+                return Err(HeadsetError::GuiError)
+            }
         }
     };
 

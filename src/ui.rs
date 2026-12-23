@@ -232,7 +232,8 @@ impl eframe::App for Gui {
                 ui.menu_button("View", |ui| {
                     if ui.button("Auto-Refresh Settings").clicked() {
                         let context = ui.ctx();
-                        egui::Window::new("Auto-Refresh Settings").show(context, |ui| {
+                        let mut open = true;
+                        egui::Window::new("Auto-Refresh Settings").open(&mut open).show(context, |ui| {
                             ()
                         });
                     }

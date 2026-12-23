@@ -282,6 +282,10 @@ impl eframe::App for Gui {
                             trace!("updating battery auto-refresh interval to: {} secs ({} min(s) and {} sec(s))", total_secs, 
                                                                                                 self.state.refresh_min,
                                                                                                 self.state.refresh_sec);
+                            
+                            if let Some(ref sender) = self.channels.sender {
+                                sender.send(ThreadMessage::RefreshTimeout(total_secs)).unwrap();
+                            }
                         }
                     }
                     

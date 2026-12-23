@@ -269,6 +269,8 @@ impl eframe::App for Gui {
                     ui.add_space(10.0);
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
+                        ui.checkbox(&mut self.state.should_poll, "auto-refresh the device?");
+
                         ui.label(new_text("battery is being auto-refreshed!", 15.0));
                         ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
                             ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1).range(0..=59));

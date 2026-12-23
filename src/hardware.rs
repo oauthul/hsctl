@@ -697,7 +697,7 @@ impl HeadsetInfo {
                         trace!("got a set command for {:?}, with param {:?} from gui thread", command, param);
                         self.match_set(command, param, &gui_info)?;
                     },
-                    ThreadMessage::RefreshTimeout(timeout) => {
+                    ThreadMessage::RefreshTimeout { poll, timeout } => {
                         trace!("got a command to change refresh timeout from {} to {} from gui thread", refresh_timeout, timeout);
                         refresh_timeout = timeout;
                         trace!("updated timeout to {}", refresh_timeout);

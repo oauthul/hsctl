@@ -27,7 +27,7 @@ enum ThreadMessage {
     Set { command: hardware::Commands, param: Option<u8> },
     Context(Context),
     GuiDeviceStruct(Arc<Mutex<GuiDeviceInfo>>),
-    RefreshTimeout(u64)
+    RefreshTimeout { poll: bool, timeout: u64 }
 }
 
 

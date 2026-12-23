@@ -263,6 +263,14 @@ impl eframe::App for Gui {
                             .text("battery level"));
 
                     ui.add_space(10.0);
+
+                    if self.cached.charging_status == Response::ChargingStatus(true) {
+                        ui.with_layout(egui::Layout::right_to_left(egui::Align::TOP), |ui| {
+                            let _ = ui.button("");
+                        });
+                    }
+                    
+                    ui.add_space(10.0);
                     
                      egui::CollapsingHeader::new(new_text("device information", 20.0))
                     .default_open(true)
@@ -318,9 +326,6 @@ impl eframe::App for Gui {
                     });
                 }
 
-                if self.cached.charging_status == Response::ChargingStatus(true) {
-                    
-                }
 
                 ui.with_layout(egui::Layout::left_to_right(egui::Align::BOTTOM), |ui| {
                     ui.hyperlink_to("hsctl repository", "https://www.github.com/oauthul/hsctl");

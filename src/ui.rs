@@ -154,7 +154,7 @@ pub fn main(gui_tx: Sender<ThreadMessage>, gui_rx: Receiver<ThreadMessage>) -> e
         ..Default::default()
     };
 
-    
+
     let eventloop = build_event_loop()?;
     eventloop.set_control_flow(ControlFlow::Wait);
 
@@ -177,7 +177,7 @@ fn send_synchonized_struct(device: &Arc<Mutex<GuiDeviceInfo>>, gui_tx: Sender<Th
             Ok(_) => Ok(()),
             Err(err) => Err(format!("{:?}", err.into_inner()))
     }
-}  
+}
 
 impl Gui {
     #[instrument(level = "debug", skip_all)]
@@ -194,7 +194,7 @@ impl Gui {
         if let Ok(_) = send_synchonized_struct(&device, gui_tx.clone()) {
             trace!("sent gui struct to worker thread")
         }
-        
+
         Self {
             channels: ThreadChannel {
                 sender: Some(gui_tx),
@@ -205,7 +205,7 @@ impl Gui {
             cached: cached_state
         }
     }
-  
+
 }
 
 impl eframe::App for Gui {
@@ -268,11 +268,11 @@ impl eframe::App for Gui {
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
                         ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
-                            ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1));
-                            ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1));
+                            ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1).range(0..=59));
+                            ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1).range(0..=59));
                         });
                     }
-                    
+
                     ui.add_space(10.0);
 
                      egui::CollapsingHeader::new(new_text("device information", 20.0))

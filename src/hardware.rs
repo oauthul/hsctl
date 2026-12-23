@@ -655,7 +655,7 @@ impl HeadsetInfo {
         context.request_repaint();
 
         info!("starting background listener");
-        let mut last_battery_check = Instant::now();
+        let mut current_time = Instant::now();
         let mut refresh_timeout: u64 = 5;
 
         loop {
@@ -707,8 +707,8 @@ impl HeadsetInfo {
                 Err(_) => ()
             }
 
-            if last_battery_check.elapsed() >= Duration::from_secs(refresh_timeout) && self.charging_status == Some(Response::ChargingStatus(true)) {
-                last_battery_check = Instant::now();
+            if current_time.elapsed() >= Duration::from_secs(refresh_timeout) && self.charging_status == Some(Response::ChargingStatus(true)) {
+                current_time = Instant::now();
                 self.match_request(GetBatteryLevel, &gui_info)?;
             }
         }

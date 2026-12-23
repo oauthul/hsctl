@@ -270,6 +270,9 @@ impl eframe::App for Gui {
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
                         let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh the device?");
+                        let min = self.state.refresh_min * 60;
+                        let secs = self.state.refresh_sec;
+                        let total_secs = min + secs;
                         
                         if checkbox.clicked()  && self.state.should_poll {
                             if let Some(ref sender) = self.channels.sender {
@@ -291,9 +294,6 @@ impl eframe::App for Gui {
                             });
 
                             if ui.add(egui::Button::new("update the refresh interval")).clicked() {
-                                let min = self.state.refresh_min * 60;
-                                let secs = self.state.refresh_sec;
-                                let total_secs = min + secs;
                                 trace!("updating battery auto-refresh interval to: {} secs ({} min(s) and {} sec(s))", total_secs, 
                                                                                                     self.state.refresh_min,
                                                                                                     self.state.refresh_sec);

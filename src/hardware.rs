@@ -699,6 +699,7 @@ impl HeadsetInfo {
                         self.match_set(command, param, &gui_info)?;
                     },
                     ThreadMessage::RefreshTimeout { poll, timeout } => {
+                        should_poll = poll;
                         trace!("got a command to change refresh timeout from {} to {} from gui thread", refresh_timeout, timeout);
                         refresh_timeout = timeout;
                         trace!("updated timeout to {}", refresh_timeout);
@@ -710,7 +711,7 @@ impl HeadsetInfo {
 
             if current_time.elapsed() >= Duration::from_secs(refresh_timeout) && 
             self.charging_status == Some(Response::ChargingStatus(true)) &&
-            poll == true {
+            should_poll == true {
                 current_time = Instant::now();
                 self.match_request(GetBatteryLevel, &gui_info)?;
             }

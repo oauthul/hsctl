@@ -266,7 +266,6 @@ impl eframe::App for Gui {
                             .show_percentage()
                             .text("battery level"));
 
-                    ui.add_space(10.0);
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
                         let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");

@@ -268,7 +268,8 @@ impl eframe::App for Gui {
 
                     if self.cached.charging_status == Response::ChargingStatus(true) {
                         ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {
-                            let _ = ui.button("");
+                            ui.add(egui::DragValue::new(&mut self.state.refresh_min).speed(0.1));
+                            ui.add(egui::DragValue::new(&mut self.state.refresh_sec).speed(0.1));
                         });
                     }
                     

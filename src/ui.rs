@@ -80,7 +80,8 @@ impl Default for GuiDeviceInfo {
 pub struct State {
     is_synced: bool,
     debug_mode: bool,
-    refresh_timeout: u64
+    refresh_sec: u64,
+    refresh_min: u64
 }
 
 impl Default for State {
@@ -88,7 +89,8 @@ impl Default for State {
         Self {
             is_synced: false,
             debug_mode: false,
-            refresh_sec: 5
+            refresh_sec: 5,
+            refresh_min: 0
         }
     }
 }

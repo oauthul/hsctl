@@ -234,8 +234,10 @@ impl eframe::App for Gui {
                 ui.menu_button("View", |ui| {
                     if ui.button("Auto-Refresh Settings").clicked() {
                         if self.state.autorefresh_settings {
+                            trace!("changing auto-refresh settings window to close");
                             self.state.autorefresh_settings = false;
                         } else {
+                            trace!("changing auto-refresh settings window to open");
                             self.state.autorefresh_settings = true;
                         }
                     }
@@ -257,11 +259,15 @@ impl eframe::App for Gui {
                 let total_secs = min + secs;
 
                 if checkbox.clicked()  && self.state.should_poll {
+                    trace!("auto-refresh checkbox clicked!");
                     if let Some(ref sender) = self.channels.sender {
+                        trace!("attempting to change auto-refresh state to true with timeout {total_secs}!");
                         sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
                     }
                 } else if checkbox.clicked() && !self.state.should_poll {
+                    trace!("auto-refresh checkbox clicked!");
                     if let Some(ref sender) = self.channels.sender {
+                        trace!("attempting to change auto-refresh state to false with timeout {total_secs}!");
                         sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: total_secs }).unwrap();
                     }
                 }

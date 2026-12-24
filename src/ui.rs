@@ -218,35 +218,35 @@ impl Gui {
 
     fn print_device_info(&self, ui: &mut Ui) -> () {
         ui.label(field_label(self.cached.battery_level, 16.0));
-        ui.label(format_resp(self.cached.battery_level, 16.0));
+        ui.label(format_resp(self.cached.battery_level, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.charging_status, 16.0));
-        ui.label(format_resp(self.cached.charging_status, 16.0));
+        ui.label(format_resp(self.cached.charging_status, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.headset_status, 16.0));
-        ui.label(format_resp(self.cached.headset_status, 16.0));
+        ui.label(format_resp(self.cached.headset_status, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.shutdown_time, 16.0));
-        ui.label(format_resp(self.cached.shutdown_time, 16.0));
+        ui.label(format_resp(self.cached.shutdown_time, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.sidetone_status, 16.0));
-        ui.label(format_resp(self.cached.sidetone_status, 16.0));
+        ui.label(format_resp(self.cached.sidetone_status, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.sidetone_volume, 16.0));
-        ui.label(format_resp(self.cached.sidetone_volume, 16.0));
+        ui.label(format_resp(self.cached.sidetone_volume, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.noisegate_status, 16.0));
-        ui.label(format_resp(self.cached.noisegate_status, 16.0));
+        ui.label(format_resp(self.cached.noisegate_status, 16.0).strong());
         ui.end_row();
 
         ui.label(field_label(self.cached.microphone_status, 16.0));
-        ui.label(format_resp(self.cached.microphone_status, 16.0));
+        ui.label(format_resp(self.cached.microphone_status, 16.0).strong());
         ui.end_row();
     }
 
@@ -387,7 +387,7 @@ impl eframe::App for Gui {
                 ui.label(egui::WidgetText::concat(
                     ui,
                     [
-                        new_rich_text("current device state: ", 15.0),
+                        new_rich_text("current device state: ", 15.0).strong(),
                         match self.state.is_synced {
                             true => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::from_rgb(24, 195, 24)),
                             false => new_rich_text(&format!("{}", self.state), 15.0).color(egui::Color32::DARK_RED)

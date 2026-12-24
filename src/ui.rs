@@ -14,7 +14,7 @@ fn new_text(string: &str, size: f32) -> egui::WidgetText {
 }
 
 fn format_resp(resp: Response, size: f32) -> egui::WidgetText {
-    egui::WidgetText::Text(format!("{}: {resp}", get_field_label(&resp))).size(size)
+    egui::WidgetText::Text(format!("{resp}")).size(size)
 }
 
 fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), ()> {

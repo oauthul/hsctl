@@ -1,5 +1,5 @@
 use std::fmt;
-use eframe::{UserEvent, egui::{self, Context}};
+use eframe::{UserEvent, egui::{self, Context, Ui}};
 use tracing::{warn, trace, instrument};
 use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response, get_field_label}};
 use crossbeam_channel::{Sender, Receiver};
@@ -213,6 +213,40 @@ impl Gui {
             cached: cached_state
         }
     }
+
+    fn print_device_info(&self, ui: &mut Ui) -> () {
+        ui.label(field_label(self.cached.battery_level, 16.0));
+        ui.label(format_resp(self.cached.battery_level, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.charging_status, 16.0));
+        ui.label(format_resp(self.cached.charging_status, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.headset_status, 16.0));
+        ui.label(format_resp(self.cached.headset_status, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.shutdown_time, 16.0));
+        ui.label(format_resp(self.cached.shutdown_time, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.sidetone_status, 16.0));
+        ui.label(format_resp(self.cached.sidetone_status, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.sidetone_volume, 16.0));
+        ui.label(format_resp(self.cached.sidetone_volume, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.noisegate_status, 16.0));
+        ui.label(format_resp(self.cached.noisegate_status, 16.0));
+        ui.end_row();
+
+        ui.label(field_label(self.cached.microphone_status, 16.0));
+        ui.label(format_resp(self.cached.microphone_status, 16.0));
+        ui.end_row();
+    }
   
 }
 
@@ -337,37 +371,7 @@ impl eframe::App for Gui {
                     .default_open(true)
                     .show(ui, |ui| {
                         egui::Grid::new("device_info_grid").show(ui, |ui| {
-                            ui.label(field_label(self.cached.battery_level, 16.0));
-                            ui.label(format_resp(self.cached.battery_level, 16.0));
-                            ui.end_row();
-
-                            ui.label(field_label(self.cached.charging_status, 16.0));
-                            ui.label(format_resp(self.cached.charging_status, 16.0));
-                            ui.end_row();
-                            
-                            ui.label(field_label(self.cached.headset_status, 16.0));
-                            ui.label(format_resp(self.cached.headset_status, 16.0));
-                            ui.end_row();
-                            
-                            ui.label(field_label(self.cached.shutdown_time, 16.0));
-                            ui.label(format_resp(self.cached.shutdown_time, 16.0));
-                            ui.end_row();
-
-                            ui.label(field_label(self.cached.sidetone_status, 16.0));
-                            ui.label(format_resp(self.cached.sidetone_status, 16.0));
-                            ui.end_row();
-
-                            ui.label(field_label(self.cached.sidetone_volume, 16.0));
-                            ui.label(format_resp(self.cached.sidetone_volume, 16.0));
-                            ui.end_row();
-
-                            ui.label(field_label(self.cached.noisegate_status, 16.0));
-                            ui.label(format_resp(self.cached.noisegate_status, 16.0));
-                            ui.end_row();
-
-                            ui.label(field_label(self.cached.microphone_status, 16.0));
-                            ui.label(format_resp(self.cached.microphone_status, 16.0));
-                            ui.end_row();
+                            self.print_device_info(ui);
                         });
                     });
                 }

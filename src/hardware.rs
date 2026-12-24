@@ -20,13 +20,13 @@ pub const READ_EMPTY_U8: u8 = 0;
 macro_rules! execute {
     ($self:ident, $field:ident, $command:expr) => {
         let $field = $self.query($command, None)?;
-        info!("{}", $field);
+        info!("{}: {}", get_field_label(&$field), $field);
         $self.$field = Some($field)
     };
 
     ($self:ident, $field:ident, $command:expr, $value:expr) => {
         let $field = $self.query($command, $value)?;
-        info!("{}", $field);
+        info!("{}: {}", get_field_label(&$field), $field);
         $self.$field = Some($field)
     }
 }

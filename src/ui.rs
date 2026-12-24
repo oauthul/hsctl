@@ -18,7 +18,7 @@ fn format_resp(resp: Response, size: f32) -> egui::WidgetText {
 }
 
 fn field_label(resp: Response, size: f32) -> egui::WidgetText {
-    egui::WidgetText::Text(format!("{}", get_field_label(&resp))).size(size)
+    egui::WidgetText::Text(format!("{}:", get_field_label(&resp))).size(size)
 }
 
 fn send_context(context: Context, sender: Sender<ThreadMessage>) -> Result<(), ()> {
@@ -341,24 +341,31 @@ impl eframe::App for Gui {
                             ui.label(format_resp(self.cached.battery_level, 16.0));
                             ui.end_row();
 
+                            ui.label(field_label(self.cached.charging_status, 16.0));
                             ui.label(format_resp(self.cached.charging_status, 16.0));
                             ui.end_row();
                             
+                            ui.label(field_label(self.cached.headset_status, 16.0));
                             ui.label(format_resp(self.cached.headset_status, 16.0));
                             ui.end_row();
                             
+                            ui.label(field_label(self.cached.shutdown_time, 16.0));
                             ui.label(format_resp(self.cached.shutdown_time, 16.0));
                             ui.end_row();
 
+                            ui.label(field_label(self.cached.sidetone_status, 16.0));
                             ui.label(format_resp(self.cached.sidetone_status, 16.0));
                             ui.end_row();
 
+                            ui.label(field_label(self.cached.sidetone_volume, 16.0));
                             ui.label(format_resp(self.cached.sidetone_volume, 16.0));
                             ui.end_row();
 
+                            ui.label(field_label(self.cached.noisegate_status, 16.0));
                             ui.label(format_resp(self.cached.noisegate_status, 16.0));
                             ui.end_row();
 
+                            ui.label(field_label(self.cached.microphone_status, 16.0));
                             ui.label(format_resp(self.cached.microphone_status, 16.0));
                             ui.end_row();
                         });

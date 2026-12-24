@@ -408,7 +408,6 @@ impl eframe::App for Gui {
                     ui.add(egui::ProgressBar::new(convert_battery_to_float(self.cached.battery_level))
                             .desired_width(250.0)
                             .desired_height(22.0)
-                            .show_percentage()
                             .fill(self.state.progressbar_color));
                     
                     ui.add_space(10.0);

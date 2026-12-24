@@ -373,15 +373,19 @@ impl eframe::App for Gui {
 
         egui::CentralPanel::default().show(ui, |ui| {
             egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
-                match self.cached.battery_level {
-                    Response::BatteryLevel(80..=100) => self.state.progressbar_color = Color32::from_rgb(88, 186, 26),
-                    Response::BatteryLevel(60..=79) => self.state.progressbar_color = Color32::from_rgb(148, 191, 25),
-                    Response::BatteryLevel(40..=59) => self.state.progressbar_color = Color32::from_rgb(201, 143, 31),
-                    Response::BatteryLevel(20..=39) => self.state.progressbar_color = Color32::from_rgb(223, 97, 42),
-                    Response::BatteryLevel(0..=19) => self.state.progressbar_color = Color32::from_rgb(210, 26, 26),
-                    _ => ()
+                if self.cached.charging_status != Response::ChargingStatus(true) {
+                    match self.cached.battery_level {
+                        Response::BatteryLevel(80..=100) => self.state.progressbar_color = Color32::from_rgb(88, 186, 26),
+                        Response::BatteryLevel(60..=79) => self.state.progressbar_color = Color32::from_rgb(148, 191, 25),
+                        Response::BatteryLevel(40..=59) => self.state.progressbar_color = Color32::from_rgb(201, 143, 31),
+                        Response::BatteryLevel(20..=39) => self.state.progressbar_color = Color32::from_rgb(223, 97, 42),
+                        Response::BatteryLevel(0..=19) => self.state.progressbar_color = Color32::from_rgb(210, 26, 26),
+                        _ => ()
+                    }
+                } else {
+                    self.state.progressbar_color = Color32::from_rgb(255, 203, 0)
                 }
-
+            
                 ui.add_space(5.0);
 
                 ui.label(egui::WidgetText::concat(

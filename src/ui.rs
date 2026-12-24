@@ -1,7 +1,7 @@
 use std::fmt;
 use eframe::{UserEvent, egui::{self, Color32, Context, Ui}};
 use tracing::{warn, trace, instrument};
-use crate::{Arc, Mutex, ThreadMessage, hardware::{ConnectionInfo, Response, get_field_label}};
+use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands, ConnectionInfo, Response::{self, Unset}, get_field_label}};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 
@@ -335,8 +335,19 @@ impl eframe::App for Gui {
             let context = ui.ctx();
             egui::Window::new("Request Menu").open(&mut self.state.request_menu).show(context, |ui| {
                 ui.label(new_text("request to update a field", 15.0));
+                let unselected = "Unselected";
+                let mut selected = Commands::GetBatteryLevel;
+                let before = selected;
+                egui::ComboBox::from_label("Select one!")
+                    .selected_text(format!("{:?}", before))
+                    .show_ui(ui, |ui| {
+                        ui.selectable_value(&mut selected, Commands::GetBatteryLevel, "Battery Level");
+                        ui.selectable_value(&mut selected, Commands::GetMicrophoneStatus, "Microphone Status");
+                        ui.selectable_value(&mut selected, Commands::GetAutoShutdownTime, "Auto-Shutdown Time");
+                    }
+                );
             });
-        }
+        }z
 
         if self.state.debug_mode {
             let context = ui.ctx();

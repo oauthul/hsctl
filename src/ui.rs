@@ -1,5 +1,5 @@
 use std::fmt;
-use eframe::{UserEvent, egui::{self, Context, Ui}};
+use eframe::{UserEvent, egui::{self, Color32, Context, Ui}};
 use tracing::{warn, trace, instrument};
 use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response, get_field_label}};
 use crossbeam_channel::{Sender, Receiver};
@@ -84,6 +84,7 @@ impl Default for GuiDeviceInfo {
 pub struct State {
     is_synced: bool,
     debug_mode: bool,
+    progressbar_color: Color32,
     should_poll: bool,
     autorefresh_settings: bool,
     refresh_sec: u64,
@@ -96,6 +97,7 @@ impl Default for State {
             is_synced: false,
             debug_mode: false,
             should_poll: false,
+            progressbar_color: Color32::from_rgb(51, 128, 42),
             autorefresh_settings: false,
             refresh_sec: 5,
             refresh_min: 0
@@ -397,6 +399,7 @@ impl eframe::App for Gui {
                             .desired_width(250.0)
                             .desired_height(22.0)
                             .show_percentage()
+                            .fill(self.state.progressbar_color)
                             .text("battery level"));
                     
                     ui.add_space(10.0);

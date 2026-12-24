@@ -339,7 +339,7 @@ impl eframe::App for Gui {
                 let mut selected = Commands::GetBatteryLevel;
                 let before = selected;
                 egui::ComboBox::from_label("Select one!")
-                    .selected_text(format!("{:?}", before))
+                    .selected_text(format!("{:?}", unselected))
                     .show_ui(ui, |ui| {
                         ui.selectable_value(&mut selected, Commands::GetBatteryLevel, "Battery Level");
                         ui.selectable_value(&mut selected, Commands::GetMicrophoneStatus, "Microphone Status");

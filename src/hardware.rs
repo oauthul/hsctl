@@ -320,14 +320,14 @@ impl fmt::Display for Response {
     fn fmt(&self, formatting: &mut fmt::Formatter) -> fmt::Result {
         match self {
             Self::Unset => write!(formatting, "n/a"),
-            Self::IsActive(activity) => write!(formatting, "device status: {}", if *activity { "active" } else { "inactive" }),
-            Self::BatteryLevel(level) => write!(formatting, "battery level: {}%", level),
-            Self::ChargingStatus(status) => write!(formatting, "charging status: {}", if *status { "charging" } else { "not charging" }),
-            Self::AutoShutdownTime(time) => write!(formatting, "auto-shutdown delay: {} minute(s)", time),
-            Self::SidetoneStatus(status) => write!(formatting, "sidetone status: {}", if *status { "active" } else { "inactive" }),
-            Self::SidetoneVolume(volume) => write!(formatting, "sidetone volume: {}", volume),
-            Self::NoiseGateStatus(status) => write!(formatting, "noisegate status: {}", if *status { "on" } else { "off" }),
-            Self::MicrophoneStatus(status) => write!(formatting, "microphone status: {}", if *status { "on" } else { "off" })
+            Self::IsActive(activity) => write!(formatting, "{}", if *activity { "active" } else { "inactive" }),
+            Self::BatteryLevel(level) => write!(formatting, "{}%", level),
+            Self::ChargingStatus(status) => write!(formatting, "{}", if *status { "charging" } else { "not charging" }),
+            Self::AutoShutdownTime(time) => write!(formatting, "{} minute(s)", time),
+            Self::SidetoneStatus(status) => write!(formatting, "{}", if *status { "active" } else { "inactive" }),
+            Self::SidetoneVolume(volume) => write!(formatting, "{}", volume),
+            Self::NoiseGateStatus(status) => write!(formatting, "{}", if *status { "on" } else { "off" }),
+            Self::MicrophoneStatus(status) => write!(formatting, "{}", if *status { "on" } else { "off" })
         }
     }
 }

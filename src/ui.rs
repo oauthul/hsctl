@@ -338,8 +338,9 @@ impl eframe::App for Gui {
             egui::Window::new("Request Menu").open(&mut self.state.request_menu).show(context, |ui| {
                 ui.label(new_text("request to update a field", 15.0));
                 let before = self.state.selected_command;
-                egui::ComboBox::from_label(new_text(&format!("selected command: {}", self.state.selected_command), 12.0))
+                egui::ComboBox::from_id_salt("request_menu")
                     .selected_text(new_text("Command", 12.0))
+                    .width(175.0)
                     .show_ui(ui, |ui| {
                         ui.selectable_value(&mut self.state.selected_command, Commands::GetBatteryLevel, "Battery Level");
                         ui.selectable_value(&mut self.state.selected_command, Commands::GetMicrophoneStatus, "Microphone Status");
@@ -350,6 +351,7 @@ impl eframe::App for Gui {
                         ui.selectable_value(&mut self.state.selected_command, Commands::GetSidetoneVolume, "Sidetone Volume");
                     }
                 );
+                ui.label(new_text(&format!("selected command: {}", self.state.selected_command), 12.0));
                 if self.state.selected_command != before {
                     trace!("selected command: {:?}", self.state.selected_command);
                     if let Some(ref sender) = self.channels.sender {
@@ -357,6 +359,12 @@ impl eframe::App for Gui {
                         sender.send(ThreadMessage::Request(self.state.selected_command)).unwrap();
                     }
                 }
+
+                ui.vertical_centered(|ui| {
+                    if ui.button("Request!").clicked() {
+                        
+                    }
+                })
             });
         }
 

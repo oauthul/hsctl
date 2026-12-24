@@ -331,6 +331,13 @@ impl eframe::App for Gui {
             });
         });
 
+        if self.state.request_menu {
+            let context = ui.ctx();
+            egui::Window::new("Request Menu").open(&mut self.state.request_menu).show(context, |ui| {
+                ui.label(new_text("request to update a field", 15.0));
+            });
+        }
+
         if self.state.debug_mode {
             let context = ui.ctx();
             egui::Window::new("Debug").show(context, |ui| { context.inspection_ui(ui); });

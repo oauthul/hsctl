@@ -354,15 +354,14 @@ impl eframe::App for Gui {
                 ui.label(new_text(&format!("selected command: {}", self.state.selected_command), 12.0));
                 if self.state.selected_command != before {
                     trace!("selected command: {:?}", self.state.selected_command);
-                    if let Some(ref sender) = self.channels.sender {
-                        trace!("attempting to request device. want to: {}", self.state.selected_command);
-                        sender.send(ThreadMessage::Request(self.state.selected_command)).unwrap();
-                    }
                 }
 
                 ui.vertical_centered(|ui| {
                     if ui.button("Request!").clicked() {
-                        
+                        if let Some(ref sender) = self.channels.sender {
+                            trace!("attempting to request device. want to: {}", self.state.selected_command);
+                            sender.send(ThreadMessage::Request(self.state.selected_command)).unwrap();
+                        }
                     }
                 })
             });

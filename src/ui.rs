@@ -87,6 +87,7 @@ pub struct State {
     progressbar_color: Color32,
     should_poll: bool,
     autorefresh_settings: bool,
+    selected_command: Commands,
     request_menu: bool,
     refresh_sec: u64,
     refresh_min: u64
@@ -100,6 +101,7 @@ impl Default for State {
             should_poll: false,
             progressbar_color: Color32::from_rgb(51, 128, 42),
             autorefresh_settings: false,
+            selected_command: Commands::GetBatteryLevel,
             request_menu: false,
             refresh_sec: 5,
             refresh_min: 0
@@ -335,7 +337,7 @@ impl eframe::App for Gui {
             let context = ui.ctx();
             egui::Window::new("Request Menu").open(&mut self.state.request_menu).show(context, |ui| {
                 ui.label(new_text("request to update a field", 15.0));
-                let mut selected: Commands;
+                
                 egui::ComboBox::from_label("Select one!")
                     .selected_text(format!("{:?}", "Select a Command"))
                     .show_ui(ui, |ui| {

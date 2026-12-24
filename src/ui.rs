@@ -351,7 +351,11 @@ impl eframe::App for Gui {
                     }
                 );
                 if self.state.selected_command != before {
-                    trace!("selected value: {:?}", self.state.selected_command);
+                    trace!("selected command: {:?}", self.state.selected_command);
+                    if let Some(ref sender) = self.channels.sender {
+                        trace!("attempting to request device. want to: {}", self.state.selected_command);
+                        sender.send(ThreadMessage::Request(self.state.selected_command)).unwrap();
+                    }
                 }
             });
         }

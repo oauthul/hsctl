@@ -1,7 +1,7 @@
 use std::fmt;
 use eframe::{UserEvent, egui::{self, Color32, Context, Ui}};
 use tracing::{warn, trace, instrument};
-use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response, get_field_label}};
+use crate::{Arc, Mutex, ThreadMessage, hardware::{ConnectionInfo, Response, get_field_label}};
 use crossbeam_channel::{Sender, Receiver};
 use winit::event_loop::{ControlFlow, EventLoop};
 

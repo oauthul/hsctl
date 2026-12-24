@@ -335,15 +335,15 @@ impl fmt::Display for Response {
 #[instrument(level = "debug", skip_all)]
 pub fn get_field_label(resp: &Response) -> String {
     match resp {
-        Unset,
-        BatteryLevel(_),
-        ChargingStatus(_),
-        IsActive(_),
-        AutoShutdownTime(_),
-        SidetoneStatus(_),
-        SidetoneVolume(_),
-        NoiseGateStatus(_),
-        MicrophoneStatus(_)
+        Response::Unset,
+        Response::BatteryLevel(_),
+        Response::ChargingStatus(_),
+        Response::IsActive(_),
+        Response::AutoShutdownTime(_),
+        Response::SidetoneStatus(_),
+        Response::SidetoneVolume(_),
+        Response::NoiseGateStatus(_),
+        Response::MicrophoneStatus(_)
     }
 }
 

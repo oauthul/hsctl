@@ -87,6 +87,7 @@ pub struct State {
     progressbar_color: Color32,
     should_poll: bool,
     autorefresh_settings: bool,
+    request_menu: bool,
     refresh_sec: u64,
     refresh_min: u64
 }
@@ -99,6 +100,7 @@ impl Default for State {
             should_poll: false,
             progressbar_color: Color32::from_rgb(51, 128, 42),
             autorefresh_settings: false,
+            request_menu: false,
             refresh_sec: 5,
             refresh_min: 0
         }

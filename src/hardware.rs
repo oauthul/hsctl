@@ -79,6 +79,24 @@ pub enum Commands {
     SetSidetoneVolume = 35
 }
 
+impl fmt::Display for Commands {
+    fn fmt(&self, formatting: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::GetHeadsetStatus => write!(formatting, "Get Headset Status"),
+            Self::GetBatteryLevel => write!(formatting, "Get Battery Level"),
+            Self::GetChargingStatus => write!(formatting, "Get Charging Status"),
+            Self::GetMicrophoneStatus => write!(formatting, "Get Microphone Status"),
+            Self::GetSidetoneStatus => write!(formatting, "Get Sidetone Status"),
+            Self::GetAutoShutdownTime => write!(formatting, "Get Auto-Shutdown Time"),
+            Self::GetSidetoneVolume => write!(formatting, "Get Sidetone Volume"),
+            Self::GetNoiseGateStatus => write!(formatting, "Get Noise Gate Status"),
+            Self::SetSidetoneStatus => write!(formatting, "Set Sidetone Status"),
+            Self::SetAutoShutdownTime => write!(formatting, "Set Auto-Shutdown Time"),
+            Self::SetSidetoneVolume => write!(formatting, "Set Sidetone Volume"),
+        }
+    }
+}
+
 impl TryFrom<u8> for Commands {
     type Error = String;
     #[instrument(level = "debug", skip_all)]

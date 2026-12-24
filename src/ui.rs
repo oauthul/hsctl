@@ -337,18 +337,17 @@ impl eframe::App for Gui {
             let context = ui.ctx();
             egui::Window::new("Request Menu").open(&mut self.state.request_menu).show(context, |ui| {
                 ui.label(new_text("request to update a field", 15.0));
-                
+                let before = self.state.selected_command;
                 egui::ComboBox::from_label("Select one!")
-                    .selected_text(format!("{:?}", "Select a Command"))
+                    .selected_text(format!("{:?}", self.state.selected_command))
                     .show_ui(ui, |ui| {
-                        ui.selectable_value(&mut selected, Commands::GetBatteryLevel, "Battery Level");
-                        ui.selectable_value(&mut selected, Commands::GetMicrophoneStatus, "Microphone Status");
-                        ui.selectable_value(&mut selected, Commands::GetAutoShutdownTime, "Auto-Shutdown Time");
+                        ui.selectable_value(&mut self.state.selected_command, Commands::GetBatteryLevel, "Battery Level");
+                        ui.selectable_value(&mut self.state.selected_command, Commands::GetMicrophoneStatus, "Microphone Status");
+                        ui.selectable_value(&mut self.state.selected_command, Commands::GetAutoShutdownTime, "Auto-Shutdown Time");
                     }
                 );
-                let before = selected;
-                if selected != before {
-                    trace!("selected value: {:?}", selected);
+                if self.state.selected_command != before {
+                    trace!("selected value: {:?}", self.state.selected_command);
                 }
             });
         }

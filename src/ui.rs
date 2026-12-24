@@ -319,9 +319,9 @@ impl eframe::App for Gui {
                     }
                 });
 
-                ui.menu_button("Request", |ui| {
-                    
-                });
+                if ui.button("Request").clicked() {
+                   
+                }
             });
         });
 

@@ -1,5 +1,5 @@
 use std::fmt;
-use eframe::{UserEvent, egui::{self, Color32, Context, Ui}};
+use eframe::{UserEvent, egui::{self, Color32, Context, Ui, accesskit::Color}};
 use tracing::{warn, trace, instrument};
 use crate::{Arc, Mutex, ThreadMessage, hardware::{Commands::{GetBatteryLevel, SetAutoShutdownTime}, ConnectionInfo, Response, get_field_label}};
 use crossbeam_channel::{Sender, Receiver};
@@ -373,6 +373,15 @@ impl eframe::App for Gui {
 
         egui::CentralPanel::default().show(ui, |ui| {
             egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+                match self.cached.battery_level {
+                    Response::BatteryLevel(80..=100) => self.state.progressbar_color = Color32::from_rgb(88, 186, 26),
+                    Response::BatteryLevel(60..=79) => self.state.progressbar_color = Color32::from_rgb(148, 191, 25),
+                    Response::BatteryLevel(40..=59) => self.state.progressbar_color = Color32::from_rgb(201, 143, 31),
+                    Response::BatteryLevel(20..=39) => self.state.progressbar_color = Color32::from_rgb(223, 97, 42),
+                    Response::BatteryLevel(0..=19) => self.state.progressbar_color = Color32::from_rgb(210, 26, 26),
+                    _ => ()
+                }
+
                 ui.add_space(5.0);
 
                 ui.label(egui::WidgetText::concat(

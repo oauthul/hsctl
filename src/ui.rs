@@ -320,7 +320,13 @@ impl eframe::App for Gui {
                 });
 
                 if ui.button("Request").clicked() {
-                   
+                    if self.state.request_menu {
+                        trace!("changing request menu window to close");
+                        self.state.request_menu = false;    
+                    } else {
+                        trace!("changing request menu window to open");
+                        self.state.request_menu = true;
+                    }
                 }
             });
         });

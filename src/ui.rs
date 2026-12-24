@@ -337,7 +337,8 @@ impl eframe::App for Gui {
             let context = ui.ctx();
             egui::Window::new("Request Menu").open(&mut self.state.request_menu).show(context, |ui| {
                 ui.vertical_centered(|ui| {
-                    ui.label(new_text("request to update a field", 15.0));
+                    ui.label(new_text("use this menu to update an outdated value", 15.0));
+                    ui.add_space(5.0);
                     let before = self.state.selected_command;
                     egui::ComboBox::from_id_salt("request_menu")
                         .selected_text(format!("{}", self.state.selected_command))

@@ -332,6 +332,21 @@ impl fmt::Display for Response {
     }
 }
 
+#[instrument(level = "debug", skip_all)]
+pub fn get_field_label(resp: &Response) -> String {
+    match resp {
+        Unset,
+        BatteryLevel(_),
+        ChargingStatus(_),
+        IsActive(_),
+        AutoShutdownTime(_),
+        SidetoneStatus(_),
+        SidetoneVolume(_),
+        NoiseGateStatus(_),
+        MicrophoneStatus(_)
+    }
+}
+
 impl HeadsetInfo {
     #[instrument(skip_all)]
     pub fn new() -> Result<Self, HeadsetError> {

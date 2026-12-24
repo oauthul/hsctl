@@ -682,7 +682,7 @@ impl HeadsetInfo {
                 Ok(_) => {
                     trace!("started command parsing request");
                     if let Ok(resp) = Commands::parse(&buf) {
-                        info!("{}", resp);
+                        info!("{}: {resp}", get_field_label(&resp));
 
                         match resp {
                             Response::Unset => (),

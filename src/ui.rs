@@ -251,22 +251,22 @@ impl eframe::App for Gui {
         if self.state.autorefresh_settings {
             let context = ui.ctx();
             egui::Window::new("Auto-Refresh Settings").open(&mut self.state.autorefresh_settings).show(context, |ui| {
-                if self.cached.charging_status == Response::ChargingStatus(true) {
-                    let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");
-                    let min = self.state.refresh_min * 60;
-                    let secs = self.state.refresh_sec;
-                    let total_secs = min + secs;
-                                
-                    if checkbox.clicked()  && self.state.should_poll {
-                        if let Some(ref sender) = self.channels.sender {
-                            sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
-                        }
-                    } else if checkbox.clicked() && !self.state.should_poll {
-                        if let Some(ref sender) = self.channels.sender {
-                            sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: total_secs }).unwrap();
-                        }
-                    }
+                let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");
+                let min = self.state.refresh_min * 60;
+                let secs = self.state.refresh_sec;
+                let total_secs = min + secs;
 
+                if checkbox.clicked()  && self.state.should_poll {
+                    if let Some(ref sender) = self.channels.sender {
+                        sender.send(ThreadMessage::RefreshTimeout { poll: true, timeout: total_secs }).unwrap();
+                    }
+                } else if checkbox.clicked() && !self.state.should_poll {
+                    if let Some(ref sender) = self.channels.sender {
+                        sender.send(ThreadMessage::RefreshTimeout { poll: false, timeout: total_secs }).unwrap();
+                    }
+                }
+
+                if self.cached.charging_status == Response::ChargingStatus(true) {
                     if self.state.should_poll {
                         ui.label(new_text("battery is being auto-refreshed!", 15.0));
                         ui.with_layout(egui::Layout::left_to_right(egui::Align::TOP), |ui| {

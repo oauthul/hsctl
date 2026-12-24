@@ -253,7 +253,7 @@ impl eframe::App for Gui {
         if self.state.autorefresh_settings {
             let context = ui.ctx();
             egui::Window::new("Auto-Refresh Settings").open(&mut self.state.autorefresh_settings).show(context, |ui| {
-                let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery?");
+                let checkbox = ui.checkbox(&mut self.state.should_poll, "auto-refresh battery when charging");
                 let min = self.state.refresh_min * 60;
                 let secs = self.state.refresh_sec;
                 let total_secs = min + secs;
